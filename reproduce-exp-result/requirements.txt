@@ -1,0 +1,9 @@
+# python3 3.8.17:
+numpy
+matplotlib
+#csv
+#sys
+#os
+#random
+#re
+#datetime
