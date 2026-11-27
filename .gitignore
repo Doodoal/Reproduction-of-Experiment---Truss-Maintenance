@@ -1,0 +1,11 @@
+**/data/*.txt
+**/data/*.gz
+**/data/*.log
+
+data/*.txt
+data/*.gz
+data/*.log
+*.out
+*.o
+*.myG
+*.txt
