@@ -1,7 +1,7 @@
 
 #datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut Wise)
 #datasets=(Deezer Amazon)
-datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ)
+datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut)
 batNum=`cat ../repeat.txt`
 
 output="Exp-II.csv"
