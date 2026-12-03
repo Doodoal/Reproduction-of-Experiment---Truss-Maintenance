@@ -44,5 +44,5 @@ do
 	echo $resultLine >> $output
 done
 
-python3 drawFig.py
+python drawFig.py
 

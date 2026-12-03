@@ -41,4 +41,4 @@ do
 done
 rm oldGraph.txt oldGraph.myG oldGraph.order graph-before.truss
 
-python3 drawFig.py
+python drawFig.py

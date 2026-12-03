@@ -1,7 +1,6 @@
 
 datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut Wise)
-#datasets=(Deezer Amazon)
-#datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut)
+# datasets=(Deezer)
 batNum=`cat ../repeat.txt`
 
 output="Exp-II.csv"
@@ -18,4 +17,4 @@ do
 	echo $resultLine >> $output
 done
 
-python3 drawFig.py
+python drawFig.py

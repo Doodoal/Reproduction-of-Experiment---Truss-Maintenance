@@ -17,13 +17,13 @@ We put each experiment in a separate folder, which contains a demonstration.
 * **index.out**: The executable file to build the index of our algorithm
 * **ballsIns.out**: The executable file of our incremental algorithm
 * **ballDel.out**: The executable file of our decremental algorithm
-* **randomPMulNode.py**: The python3 file to sample nodes and edges in our experiments
+* **randomPMulNode.py**: The python file to sample nodes and edges in our experiments
 * **OrderIndex.out**: The executable file to build the index of algorithm Order
 * **Order.out**: The executable file of algorithm Order
 * **XHIndex.out**: The executable file to build the index of algorithm XH
 * **XH.out**: The executable file of algorithm XH
 * **nodePP.out**: The executable file of algorithm NodePP
-* **filter.py**: The python3 file that can change a directed graph into a simple graph.
+* **filter.py**: The Python file that can change a directed graph into a simple graph.
 * **master.sh**: The main script file that generate experimental results in corresponding folders.
 
 ## sample ##
