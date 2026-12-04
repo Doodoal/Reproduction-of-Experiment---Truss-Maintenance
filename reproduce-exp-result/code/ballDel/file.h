@@ -1,3 +1,4 @@
+#include <cstdint>
 #pragma once
 /***************
 input file output file function

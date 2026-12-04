@@ -1,0 +1,221 @@
+g++ -O3 --std=c++0x -rdynamic -c ballsIns.cpp
+In file included from common.h:20,
+                 from ballsIns.cpp:6:
+tool/myIntAHash.h: In member function ‘int myIntA::getDyKey(int)’:
+tool/myIntAHash.h:164:57: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::unordered_map<int, myIntA::pairNode>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+  164 |                 printf("TOOL ERROR fixed key: %d size: %d\n",
+      |                                                        ~^
+      |                                                         |
+      |                                                         int
+      |                                                        %ld
+  165 |                        FixKey, m_pumpFixUMap->size());
+      |                                ~~~~~~~~~~~~~~~~~~~~~     
+      |                                                   |
+      |                                                   std::unordered_map<int, myIntA::pairNode>::size_type {aka long unsigned int}
+In file included from common.h:19:
+ballsIns.cpp: In function ‘int init(char*, char*, std::map<int, std::vector<int> >&)’:
+ballsIns.cpp:58:18: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+   58 |     DEBUG_PRINTF("DEBUG init len: %d, capacity: %d reserve len: %d\n",
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   59 |            g_baseG.m_pvPNeCnt->size(), g_baseG.m_pvPNeCnt->capacity(), iMaxPid + 10);
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                    |
+      |                                    std::vector<int>::size_type {aka long unsigned int}
+tool/debug.h:21:47: note: in definition of macro ‘DEBUG_PRINTF’
+   21 |         #define DEBUG_PRINTF(fmt, ...) printf(fmt, ##__VA_ARGS__)
+      |                                               ^~~
+ballsIns.cpp:58:36: note: format string is defined here
+   58 |     DEBUG_PRINTF("DEBUG init len: %d, capacity: %d reserve len: %d\n",
+      |                                   ~^
+      |                                    |
+      |                                    int
+      |                                   %ld
+ballsIns.cpp:58:18: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+   58 |     DEBUG_PRINTF("DEBUG init len: %d, capacity: %d reserve len: %d\n",
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   59 |            g_baseG.m_pvPNeCnt->size(), g_baseG.m_pvPNeCnt->capacity(), iMaxPid + 10);
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                    |
+      |                                                                    std::vector<int>::size_type {aka long unsigned int}
+tool/debug.h:21:47: note: in definition of macro ‘DEBUG_PRINTF’
+   21 |         #define DEBUG_PRINTF(fmt, ...) printf(fmt, ##__VA_ARGS__)
+      |                                               ^~~
+ballsIns.cpp:58:50: note: format string is defined here
+   58 |     DEBUG_PRINTF("DEBUG init len: %d, capacity: %d reserve len: %d\n",
+      |                                                 ~^
+      |                                                  |
+      |                                                  int
+      |                                                 %ld
+ballsIns.cpp: In function ‘int main(int, char**)’:
+ballsIns.cpp:123:31: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long int’ [-Wformat=]
+  123 |     printf("DEBUG ball size: %d BFS: %ld upgraded: %ld\n",
+      |                              ~^
+      |                               |
+      |                               int
+      |                              %ld
+  124 |            g_lBallSize, g_lInitCnt, g_lUgCnt);
+      |            ~~~~~~~~~~~         
+      |            |
+      |            long int
+g++ -O3 --std=c++0x -rdynamic -c file.cpp
+In file included from common.h:20,
+                 from file.cpp:10:
+tool/myIntAHash.h: In member function ‘int myIntA::getDyKey(int)’:
+tool/myIntAHash.h:164:57: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::unordered_map<int, myIntA::pairNode>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+  164 |                 printf("TOOL ERROR fixed key: %d size: %d\n",
+      |                                                        ~^
+      |                                                         |
+      |                                                         int
+      |                                                        %ld
+  165 |                        FixKey, m_pumpFixUMap->size());
+      |                                ~~~~~~~~~~~~~~~~~~~~~     
+      |                                                   |
+      |                                                   std::unordered_map<int, myIntA::pairNode>::size_type {aka long unsigned int}
+g++ -O3 --std=c++0x -rdynamic -c myG.cpp
+In file included from common.h:20,
+                 from myG.cpp:5:
+tool/myIntAHash.h: In member function ‘int myIntA::getDyKey(int)’:
+tool/myIntAHash.h:164:57: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::unordered_map<int, myIntA::pairNode>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+  164 |                 printf("TOOL ERROR fixed key: %d size: %d\n",
+      |                                                        ~^
+      |                                                         |
+      |                                                         int
+      |                                                        %ld
+  165 |                        FixKey, m_pumpFixUMap->size());
+      |                                ~~~~~~~~~~~~~~~~~~~~~     
+      |                                                   |
+      |                                                   std::unordered_map<int, myIntA::pairNode>::size_type {aka long unsigned int}
+g++ -O3 --std=c++0x -rdynamic -c insertPart.cpp
+In file included from common.h:20,
+                 from insertPart.cpp:7:
+tool/myIntAHash.h: In member function ‘int myIntA::getDyKey(int)’:
+tool/myIntAHash.h:164:57: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::unordered_map<int, myIntA::pairNode>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+  164 |                 printf("TOOL ERROR fixed key: %d size: %d\n",
+      |                                                        ~^
+      |                                                         |
+      |                                                         int
+      |                                                        %ld
+  165 |                        FixKey, m_pumpFixUMap->size());
+      |                                ~~~~~~~~~~~~~~~~~~~~~     
+      |                                                   |
+      |                                                   std::unordered_map<int, myIntA::pairNode>::size_type {aka long unsigned int}
+In file included from common.h:19:
+insertPart.cpp: In static member function ‘static int insertPart::disjoint(myG&, std::map<int, tpstBallInfo>&, std::vector<std::vector<int> >&)’:
+insertPart.cpp:3498:22: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘std::vector<std::vector<int> >::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+ 3498 |         DEBUG_PRINTF("DISJOINT batch,%d,size,%d\n", vInsScheme.size(), pvScheme->size());
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ~~~~~~~~~~~~~~~~~
+      |                                                                    |
+      |                                                                    std::vector<std::vector<int> >::size_type {aka long unsigned int}
+tool/debug.h:21:47: note: in definition of macro ‘DEBUG_PRINTF’
+   21 |         #define DEBUG_PRINTF(fmt, ...) printf(fmt, ##__VA_ARGS__)
+      |                                               ^~~
+insertPart.cpp:3498:39: note: format string is defined here
+ 3498 |         DEBUG_PRINTF("DISJOINT batch,%d,size,%d\n", vInsScheme.size(), pvScheme->size());
+      |                                      ~^
+      |                                       |
+      |                                       int
+      |                                      %ld
+insertPart.cpp:3498:22: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+ 3498 |         DEBUG_PRINTF("DISJOINT batch,%d,size,%d\n", vInsScheme.size(), pvScheme->size());
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~                     ~~~~~~~~~~~~~~~~
+      |                                                                                      |
+      |                                                                                      std::vector<int>::size_type {aka long unsigned int}
+tool/debug.h:21:47: note: in definition of macro ‘DEBUG_PRINTF’
+   21 |         #define DEBUG_PRINTF(fmt, ...) printf(fmt, ##__VA_ARGS__)
+      |                                               ^~~
+insertPart.cpp:3498:47: note: format string is defined here
+ 3498 |         DEBUG_PRINTF("DISJOINT batch,%d,size,%d\n", vInsScheme.size(), pvScheme->size());
+      |                                              ~^
+      |                                               |
+      |                                               int
+      |                                              %ld
+g++ -O3 --std=c++0x  -rdynamic -o ballsIns.out ballsIns.o file.o myG.o insertPart.o
+g++ -O3 --std=c++0x -rdynamic -c ballDel.cpp
+In file included from common.h:21,
+                 from ballDel.cpp:6:
+tool/myIntAHash.h: In member function ‘int myIntA::getDyKey(int)’:
+tool/myIntAHash.h:163:75: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::unordered_map<int, myIntA::pairNode>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+  163 |                 printf("TOOL ERROR has been removed, fixed key: %d size: %d\n",
+      |                                                                          ~^
+      |                                                                           |
+      |                                                                           int
+      |                                                                          %ld
+  164 |                        FixKey, m_pumpFixUMap->size());
+      |                                ~~~~~~~~~~~~~~~~~~~~~                       
+      |                                                   |
+      |                                                   std::unordered_map<int, myIntA::pairNode>::size_type {aka long unsigned int}
+g++ -O3 --std=c++0x -rdynamic -c file.cpp
+In file included from common.h:21,
+                 from file.cpp:10:
+tool/myIntAHash.h: In member function ‘int myIntA::getDyKey(int)’:
+tool/myIntAHash.h:163:75: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::unordered_map<int, myIntA::pairNode>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+  163 |                 printf("TOOL ERROR has been removed, fixed key: %d size: %d\n",
+      |                                                                          ~^
+      |                                                                           |
+      |                                                                           int
+      |                                                                          %ld
+  164 |                        FixKey, m_pumpFixUMap->size());
+      |                                ~~~~~~~~~~~~~~~~~~~~~                       
+      |                                                   |
+      |                                                   std::unordered_map<int, myIntA::pairNode>::size_type {aka long unsigned int}
+file.cpp: In function ‘int file_readBitG(myG&, char*)’:
+file.cpp:337:37: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+  337 |                 printf("Error read %d get %d\n", uStep, ret);
+      |                                    ~^            ~~~~~
+      |                                     |            |
+      |                                     int          long long int
+      |                                    %lld
+g++ -O3 --std=c++0x -rdynamic -c myG.cpp
+In file included from common.h:21,
+                 from myG.cpp:5:
+tool/myIntAHash.h: In member function ‘int myIntA::getDyKey(int)’:
+tool/myIntAHash.h:163:75: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::unordered_map<int, myIntA::pairNode>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+  163 |                 printf("TOOL ERROR has been removed, fixed key: %d size: %d\n",
+      |                                                                          ~^
+      |                                                                           |
+      |                                                                           int
+      |                                                                          %ld
+  164 |                        FixKey, m_pumpFixUMap->size());
+      |                                ~~~~~~~~~~~~~~~~~~~~~                       
+      |                                                   |
+      |                                                   std::unordered_map<int, myIntA::pairNode>::size_type {aka long unsigned int}
+g++ -O3 --std=c++0x -rdynamic -c delPart.cpp
+In file included from common.h:21,
+                 from delPart.cpp:7:
+tool/myIntAHash.h: In member function ‘int myIntA::getDyKey(int)’:
+tool/myIntAHash.h:163:75: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘std::unordered_map<int, myIntA::pairNode>::size_type’ {aka ‘long unsigned int’} [-Wformat=]
+  163 |                 printf("TOOL ERROR has been removed, fixed key: %d size: %d\n",
+      |                                                                          ~^
+      |                                                                           |
+      |                                                                           int
+      |                                                                          %ld
+  164 |                        FixKey, m_pumpFixUMap->size());
+      |                                ~~~~~~~~~~~~~~~~~~~~~                       
+      |                                                   |
+      |                                                   std::unordered_map<int, myIntA::pairNode>::size_type {aka long unsigned int}
+g++ -O3 --std=c++0x  -rdynamic -o ballDel.out ballDel.o file.o myG.o delPart.o
+g++ -march=native -O3 index.o decomp.o -o index.out
+g++ -O3 --std=c++0x  -rdynamic -o star.out star.o
+g++ -O3 --std=c++0x  -rdynamic -o graphSampleNew.out graphSampleNew.o file.o myG.o
+/bin/g++ -march=native -w -O3 -I../KTruss -I../TCP -std=c++0x -Wfatal-errors *.cpp ../KTruss/util.cpp -o XH.out
+g++ -march=native -O3 index.o decomp.o -o XHIndex.out
+make: Nothing to be done for 'all'.
+g++ -march=native -O3 -c -I. -std=c++0x -Wfatal-errors test.cc -o test.o
+g++ -march=native -O3 -c -I. -std=c++0x -Wfatal-errors order.cc -o order.o
+order.cc: In member function ‘void truss_maint::Order::BatchInsert(const std::vector<std::pair<unsigned int, unsigned int> >&)’:
+order.cc:469:25: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long int’ [-Wformat=]
+  469 |   printf("handled cnt: %d\n", lDebugCnt);
+      |                        ~^     ~~~~~~~~~
+      |                         |     |
+      |                         int   long int
+      |                        %ld
+order.cc: In member function ‘void truss_maint::Order::Check(const std::string&) const’:
+order.cc:809:38: warning: narrowing conversion of ‘buf[2]’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int’ [-Wnarrowing]
+  809 |     answer.push_back({{v1, v2}, buf[2]});
+      |                                 ~~~~~^
+g++ -march=native -O3 test.o order.o -o Order.out
+rm *.o
+g++ -march=native -O3 -c -I. -std=c++11 -Wfatal-errors sample.cc -o sample.o
+g++ -march=native -O3 -c -I. -std=c++11 -Wfatal-errors decomp.cc -o decomp.o
+g++ -march=native -O3 sample.o decomp.o -o OrderIndex.out
+rm *.o

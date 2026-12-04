@@ -1,0 +1,25 @@
+RAM monitor summary (FINAL)
+Updated:   2026-12-04 16:39:26
+Watching:  processes under 'Exp-II.sh'
+Duration:  0h 02m 25s   (29 samples, every 5s)
+Machine:   251.7 GB RAM total
+
+Whole system RAM in use (like `free`):
+  average 20.82 GB | lowest 5.84 GB | highest 37.90 GB (at 2026-12-04 16:39:06)
+RAM used by master.sh and everything it started (sum of RSS):
+  average 14.91 GB | lowest 0.01 GB | highest 32.88 GB (at 2026-12-04 16:39:06)
+  biggest process at that moment: ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+
+Processes by peak RAM (top 20):
+    PEAK GB     AVG GB  STARTED   LAST      COMMAND
+      32.88      21.45  16:38:01  16:39:21  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+      14.08       8.27  16:37:31  16:37:51  ../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_1.txt ../data/Orkut_query/queryN_1.txt
+       4.66       3.31  16:37:21  16:37:26  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_1.txt ../data/LJ_query/queryN_1.txt
+       1.84       1.84  16:37:11  16:37:11  ../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_1.txt ../data/Patents_query/queryN...
+       1.82       1.82  16:37:16  16:37:16  ../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_1.txt ../data/Pokec_query/queryN_1.txt
+       1.06       1.06  16:37:06  16:37:06  ../ballsIns.out ../data/Skitter_sample.myG ../data/Skitter_query/private_1.txt ../data/Skitter_query/queryN...
+       0.01       0.01  16:37:06  16:39:21  bash Exp-II.sh
+       0.00       0.00  16:37:56  16:37:56  [ballsIns.out]
+
+Note: RSS can count shared memory more than once, so the sum
+can slightly exceed the real usage; the system figure is exact.

@@ -1,3 +1,4 @@
+#include <cstdint>
 #pragma once
 /***************
 my class G

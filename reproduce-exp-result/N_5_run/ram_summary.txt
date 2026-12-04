@@ -1,0 +1,37 @@
+RAM monitor summary (FINAL)
+Updated:   2026-12-04 16:35:36
+Watching:  processes under 'Exp-II.sh'
+Duration:  0h 04m 10s   (50 samples, every 5s)
+Machine:   251.7 GB RAM total
+
+Whole system RAM in use (like `free`):
+  average 67.01 GB | lowest 3.39 GB | highest 169.38 GB (at 2026-12-04 16:35:16)
+RAM used by master.sh and everything it started (sum of RSS):
+  average 61.74 GB | lowest 0.35 GB | highest 165.47 GB (at 2026-12-04 16:35:16)
+  biggest process at that moment: ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_4.txt ../data/Wise_query/queryN_4.txt
+
+Processes by peak RAM (top 20):
+    PEAK GB     AVG GB  STARTED   LAST      COMMAND
+      33.35      17.67  16:33:01  16:35:26  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_4.txt ../data/Wise_query/queryN_4.txt
+      33.14      17.58  16:33:01  16:35:26  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_2.txt ../data/Wise_query/queryN_2.txt
+      33.10      17.57  16:33:01  16:35:26  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_3.txt ../data/Wise_query/queryN_3.txt
+      32.97      17.54  16:33:01  16:35:26  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_5.txt ../data/Wise_query/queryN_5.txt
+      32.89      17.85  16:33:01  16:35:31  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+      14.06       7.08  16:32:11  16:32:56  ../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_1.txt ../data/Orkut_query/queryN_1.txt
+      13.97       6.94  16:32:11  16:32:51  ../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_2.txt ../data/Orkut_query/queryN_2.txt
+      13.78       6.89  16:32:11  16:32:51  ../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_5.txt ../data/Orkut_query/queryN_5.txt
+      13.70       6.86  16:32:11  16:32:51  ../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_4.txt ../data/Orkut_query/queryN_4.txt
+      13.48       6.72  16:32:11  16:32:51  ../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_3.txt ../data/Orkut_query/queryN_3.txt
+       3.86       2.08  16:31:51  16:32:06  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_1.txt ../data/LJ_query/queryN_1.txt
+       3.70       1.51  16:31:51  16:32:01  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_2.txt ../data/LJ_query/queryN_2.txt
+       3.68       1.50  16:31:51  16:32:01  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_4.txt ../data/LJ_query/queryN_4.txt
+       3.65       1.49  16:31:51  16:32:01  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_5.txt ../data/LJ_query/queryN_5.txt
+       3.64       1.49  16:31:51  16:32:01  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_3.txt ../data/LJ_query/queryN_3.txt
+       2.12       1.15  16:31:36  16:31:41  ../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_2.txt ../data/Patents_query/queryN...
+       2.11       1.14  16:31:36  16:31:41  ../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_1.txt ../data/Patents_query/queryN...
+       2.10       1.14  16:31:36  16:31:41  ../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_4.txt ../data/Patents_query/queryN...
+       2.10       1.13  16:31:36  16:31:41  ../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_5.txt ../data/Patents_query/queryN...
+       2.06       1.11  16:31:36  16:31:41  ../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_3.txt ../data/Patents_query/queryN...
+
+Note: RSS can count shared memory more than once, so the sum
+can slightly exceed the real usage; the system figure is exact.
