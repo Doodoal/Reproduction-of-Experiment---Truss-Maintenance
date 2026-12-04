@@ -17,7 +17,14 @@ Index size and indexing time match the paper closely. Full comparison: [`compari
 
 ## Machines
 
-We first ran the experiment on a laptop, where the authors' `filter.py` ran out of memory while preparing the LJ and Orkut datasets. We filtered those two on Kaggle's free tier instead (Orkut needed our GPU rewrite of `filter.py`, using cuDF and `int32`). Back on the laptop, building the Star index then ran out of memory even on datasets smaller than Orkut. Indexing clearly needed far more memory than we had, and working around it on Kaggle was not sustainable, so the final run used a Google Cloud VM. Both attempts, including the Kaggle notebook, are in the [`local_attempt`](../../tree/local_attempt) branch.
+### Local attempt (with Kaggle as external run engine for query filtering)
+We first ran the experiment on a laptop, where the authors' `filter.py` ran out of memory while preparing the LJ and Orkut datasets. 
+
+We filtered those two on Kaggle's free tier instead (Orkut needed our GPU rewrite of `filter.py`, using cuDF and `int32`). 
+
+Back on the laptop, building the Star index then ran out of memory even on datasets smaller than Orkut. Indexing clearly needed far more memory than we had, and working around it on Kaggle was not sustainable, so the final run used a Google Cloud VM. 
+
+This attempt, including the Kaggle notebook, are in the [`local_attempt`](../../tree/local_attempt) branch.
 
 | | Local machine | Kaggle | Google Cloud VM (final run) |
 |---|---|---|---|
@@ -60,6 +67,8 @@ uv pip install numpy matplotlib
 
 # 3. Run inside tmux so it survives disconnects (detach: Ctrl+B then D)
 tmux new -s job
+cd ~/Reproduction-of-Experiment---Truss-Maintenance/reproduce-exp-result
+echo 100 > repeat.txt # To run the experiment 100 times like the paper
 source .venv/bin/activate
 bash master.sh 2>&1 | tee master.log
 
