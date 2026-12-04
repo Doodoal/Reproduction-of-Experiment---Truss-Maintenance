@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """
 resource_report.py - one report on the experiment's setup and resource usage.
 
@@ -16,8 +16,8 @@ Output (in --out, default ./resource_report/):
   ram_samples_clean.csv  the merged, de-duplicated samples
 
 Usage (from the reproduce-exp-result folder):
-    python3 resource_report.py
-    python3 resource_report.py --csv ram_log.csv --repo . --out resource_report
+    python resource_report.py
+    python resource_report.py --csv ram_log.csv --repo . --out resource_report
 Standard library only; matplotlib is used for the charts if it is installed.
 """
 
@@ -124,7 +124,7 @@ def collect_specs():
     specs["Kernel"] = platform.release()
     specs["g++"] = run("g++ --version | head -1") or "not found"
     specs["Python (this script)"] = sys.version.split()[0]
-    sys_py = run("/usr/bin/python3 --version")
+    sys_py = run("/usr/bin/python --version")
     if sys_py:
         specs["Python (system)"] = sys_py.replace("Python ", "")
     return specs

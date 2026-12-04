@@ -1,0 +1,30 @@
+run,timestamp,system_used_gb,tree_rss_gb,n_processes,biggest_process_gb,step,dataset,biggest_process
+1,2026-12-04 16:37:01,5.837,,0,0.0,(idle / none),,
+1,2026-12-04 16:37:06,6.905,1.073,5,1.064,insertion experiment (ballsIns.out),Skitter,../ballsIns.out ../data/Skitter_sample.myG ../data/Skitter_query/private_1.txt ../data/Skitter_query/queryN_1.txt
+1,2026-12-04 16:37:11,8.368,1.847,5,1.838,insertion experiment (ballsIns.out),Patents,../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_1.txt ../data/Patents_query/queryN_1.txt
+1,2026-12-04 16:37:16,8.763,1.834,5,1.825,insertion experiment (ballsIns.out),Pokec,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_1.txt ../data/Pokec_query/queryN_1.txt
+1,2026-12-04 16:37:21,10.003,1.97,5,1.961,insertion experiment (ballsIns.out),LJ,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_1.txt ../data/LJ_query/queryN_1.txt
+1,2026-12-04 16:37:26,12.52,4.674,5,4.665,insertion experiment (ballsIns.out),LJ,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_1.txt ../data/LJ_query/queryN_1.txt
+1,2026-12-04 16:37:31,10.541,2.503,5,2.494,insertion experiment (ballsIns.out),Orkut,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_1.txt ../data/Orkut_query/queryN_1.txt
+1,2026-12-04 16:37:36,13.269,5.472,5,5.463,insertion experiment (ballsIns.out),Orkut,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_1.txt ../data/Orkut_query/queryN_1.txt
+1,2026-12-04 16:37:41,15.74,8.209,5,8.2,insertion experiment (ballsIns.out),Orkut,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_1.txt ../data/Orkut_query/queryN_1.txt
+1,2026-12-04 16:37:46,18.453,11.133,5,11.124,insertion experiment (ballsIns.out),Orkut,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_1.txt ../data/Orkut_query/queryN_1.txt
+1,2026-12-04 16:37:51,21.204,14.087,5,14.078,insertion experiment (ballsIns.out),Orkut,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_1.txt ../data/Orkut_query/queryN_1.txt
+1,2026-12-04 16:37:56,8.461,0.009,5,0.003,other (bash),,bash Exp-II.sh
+1,2026-12-04 16:38:01,14.096,7.117,5,7.108,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:06,15.943,9.154,5,9.145,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:11,17.754,11.142,5,11.133,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:16,19.598,13.142,5,13.133,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:21,21.246,14.994,5,14.985,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:26,22.79,16.867,5,16.858,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:31,24.526,18.761,5,18.752,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:36,26.33,20.674,5,20.664,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:41,28.187,22.644,5,22.635,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:46,30.134,24.684,5,24.675,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:51,31.991,26.646,5,26.637,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:38:56,33.912,28.679,5,28.67,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:39:01,35.877,30.751,5,30.742,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:39:06,37.901,32.885,5,32.876,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:39:11,34.665,28.895,5,28.886,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:39:16,34.526,28.889,5,28.88,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+1,2026-12-04 16:39:21,34.314,28.846,5,28.837,insertion experiment (ballsIns.out),Wise,../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt

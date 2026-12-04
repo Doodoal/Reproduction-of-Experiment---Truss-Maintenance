@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """
 ram_monitor.py - watch RAM usage while master.sh runs.
 
@@ -14,10 +14,10 @@ final summary either way.
 Standard library only; works on Python 3.8+.
 
 Usage:
-    python3 ram_monitor.py                      # watch master.sh, sample every 5 s
-    python3 ram_monitor.py --interval 10
-    python3 ram_monitor.py --match buildAllIndex.sh
-    python3 ram_monitor.py --keep               # don't stop when master.sh ends
+    python ram_monitor.py                      # watch master.sh, sample every 5 s
+    python ram_monitor.py --interval 10
+    python ram_monitor.py --match buildAllIndex.sh
+    python ram_monitor.py --keep               # don't stop when master.sh ends
 """
 
 import argparse
