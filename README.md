@@ -75,7 +75,7 @@ The authors' code sets per default `repeat.txt` to `1`. However, in the paper, i
 
 > Note that in `buildAllIndex.sh`, the value of `repeat.txt` is ignored, to use instead `1`. 
 >
->This is because our main goal was to reproduce the experiment II, while building a Star index was simply a mean to this end. In other words, computing an average indexing time was for us a time-consuming, but non-essential nice to have.
+>Because our main goal was to reproduce the experiment II, building a Star index was simply a mean to an end. In other words, computing an average indexing time was for us a time-consuming, but non-essential nice to have.
 >
 >You can always switch back to using `repeat.txt` by commenting in it back (at `line 5`)
 
