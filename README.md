@@ -1,4 +1,4 @@
-# Reproducing Exp-II of "Efficient Star-based Truss Maintenance on Dynamic Graphs"
+# Reproducing Experiment II of "Efficient Star-based Truss Maintenance on Dynamic Graphs"
 
 **Paper:** Zitan Sun, Xin Huang, Qing Liu, and Jianliang Xu. *Efficient Star-based Truss Maintenance on Dynamic Graphs.* Proc. ACM Manag. Data (SIGMOD 2023), 1(2), Article 133. [https://doi.org/10.1145/3589278](https://doi.org/10.1145/3589278)
 
