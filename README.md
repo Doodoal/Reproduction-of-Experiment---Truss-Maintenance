@@ -5,7 +5,7 @@
 >**Authors' code:** [github.com/jinrdfh/TrussMaintenance](https://github.com/jinrdfh/TrussMaintenance/tree/master)
 
 
-We reproduce **Experiment II** (Evaluation of two phases of Star) of this paper, together with the Star index it needs (indexing time and index size). The authors' repository was trimmed and modified so that it builds and runs **only the Star method**.
+We reproduce **Experiment II** (Evaluation of two phases of Star) of this paper. As this method only requires the computation of a Star index, the authors' repository was trimmed and modified so that it runs and builds resources **only for the Star method**.
 
 ## Results
 
