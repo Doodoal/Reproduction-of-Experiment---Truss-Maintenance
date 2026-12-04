@@ -15,7 +15,7 @@ We reproduce **Experiment II** (Evaluation of two phases of Star) of this paper.
 
 **Paper vs ours** (total insertion time; the paper gives Phase I / Phase II only as a chart, its Fig. 5, so we compare Phase I + Phase II with Table 3's Star insertion times):
 
-![Exp-II: paper vs ours](comparison/report/exp2_comparison.png)
+![Exp-II: paper vs ours](comparison/assets/exp2_comparison.png)
 
 | Metric | Ours / paper (typical) | Datasets within 0.8x-1.25x |
 |---|---:|---:|
