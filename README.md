@@ -31,9 +31,9 @@ This attempt, including the Kaggle notebook, are in the [`local_attempt`](../../
 | **Machine** | Laptop, Windows + WSL2 | Kaggle notebook (free tier) | Google Cloud Compute Engine |
 | **CPU** | Intel Core i7-11800H @ 2.30GHz | Intel Xeon @ 2.00GHz | - |
 | **vCPUs / threads** | 8 cores / 16 threads | 4 (2 cores x 2 threads) | - |
-| **RAM** | 12 GiB (+ 3 GiB swap) | 30 GB | - |
-| **GPU** | - | 2x NVIDIA Tesla T4 (15 GB each) | - |
-| **Disk** | 256 GiB (WSL2 virtual disk) | 57.6 GB | - |
+| **RAM** | 12 GiB (+ 3 GiB swap) | 30 GB | 32 |
+| **GPU** | - | 2x NVIDIA Tesla T4 (15 GB each) | 256 GB |
+| **Disk** | 256 GiB (WSL2 virtual disk) | 57.6 GB | 50 GB |
 | **OS** | Ubuntu 22.04.1 LTS (WSL2) | Kaggle notebook image | - |
 | **Outcome** | Failed: `filter.py` ran out of memory (LJ, Orkut); Star indexing ran out of memory on datasets smaller than Orkut | Used only to filter LJ and Orkut (Orkut via a GPU rewrite of `filter.py`) | Completed |
 
