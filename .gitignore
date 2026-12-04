@@ -4,6 +4,9 @@
 
 #**/data/**/*.txt
 
+**/Exp-II/*.txt
+
+
 *.out
 *.o
 *.myG

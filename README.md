@@ -66,7 +66,18 @@ More detail on the VM, RAM and disk use: [`cost_analysis/README.md`](cost_analys
 
 ## Reproduce
 
-On Ubuntu 24.04,  with 50 GB Disk space and 256GB of RAM:
+On Ubuntu 24.04,  with 50 GB Disk space and 256GB of RAM.
+
+The authors' code sets per default `repeat.txt` to `1`. However, in the paper, it is actually set to `100`, as they repeat the experiment 100 times to plot its average values. Acknowledging that, we made the following modifications:
+
+- `repeat.txt` =`100`, to reproduce the paper's experiment.
+- `poolSize.txt`= `6`, as the default value (`20`) caused our machine to run out of memory when `repeat.txt` = `100`. 
+
+> Note that in `buildAllIndex.sh`, the value of `repeat.txt` is ignored, to use instead `1`. 
+>
+>This is because our main goal was to reproduce the experiment II, while building a Star index was simply a mean to this end. In other words, computing an average indexing time was for us a time-consuming, but non-essential nice to have.
+>
+>You can always switch back to using `repeat.txt` by commenting in it back (at `line 5`)
 
 ```bash
 # 1. System packages: C++ compiler, download tools, tmux, bc
@@ -87,6 +98,7 @@ bash master.sh 2>&1 | tee master.log
 
 # Optional, in a second tmux session: record RAM use
 tmux new -s mon
+cd ~/Reproduction-of-Experiment---Truss-Maintenance/reproduce-exp-result
 python3 ram_monitor.py
 ```
 

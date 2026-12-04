@@ -1,8 +1,8 @@
 # dataset name, only two small datasets here
-datasets=(Patents Pokec LJ Orkut Wise)
+datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut Wise)
 # datasets=(Deezer)
 # repeat times
-batNum=`cat ../repeat.txt`
+batNum= 1 #`cat ../repeat.txt`
 
 for dataset in ${datasets[@]}
 do
