@@ -34,7 +34,7 @@ We filtered those two on Kaggle's free tier instead (Orkut needed our GPU rewrit
 
 Back on the laptop, building the Star index then ran out of memory even on datasets smaller than Orkut. Indexing clearly needed far more memory than we had, and working around it on Kaggle was not sustainable, so the final run used a Google Cloud VM. 
 
-This attempt, including the Kaggle notebook, is in the [`local_attempt`](../../tree/local_experiment) branch.
+This attempt, including the Kaggle notebook, are in the [`local_experiment`](../../tree/local_experiment) branch.
 
 For reference, the paper ran on a Linux server with a Xeon E5-2630 v4 (2.2 GHz) and 256 GB of RAM.
 
