@@ -82,7 +82,6 @@ uv pip install numpy matplotlib
 # 3. Run inside tmux so it survives disconnects (detach: Ctrl+B then D)
 tmux new -s job
 cd ~/Reproduction-of-Experiment---Truss-Maintenance/reproduce-exp-result
-echo 100 > repeat.txt # To run the experiment 100 times like the paper
 source .venv/bin/activate
 bash master.sh 2>&1 | tee master.log
 
