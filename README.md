@@ -1,10 +1,11 @@
-# Reproducing Experiment II of "Efficient Star-based Truss Maintenance on Dynamic Graphs"
+# Reproducing Exp-II of "Efficient Star-based Truss Maintenance on Dynamic Graphs"
 
 **Paper:** Zitan Sun, Xin Huang, Qing Liu, and Jianliang Xu. *Efficient Star-based Truss Maintenance on Dynamic Graphs.* Proc. ACM Manag. Data (SIGMOD 2023), 1(2), Article 133. [https://doi.org/10.1145/3589278](https://doi.org/10.1145/3589278)
 
-**Authors' code:** [github.com/jinrdfh/TrussMaintenance](https://github.com/jinrdfh/TrussMaintenance/tree/master)
+>**Authors' code:** [github.com/jinrdfh/TrussMaintenance](https://github.com/jinrdfh/TrussMaintenance/tree/master)
 
-We reproduce **Experiment II** (Star insertion time) of this paper, together with the Star index it needs (indexing time and index size). The authors' repository was trimmed and modified so that it builds and runs **only the Star method**.
+
+We reproduce **Experiment II** (Evaluation of two phases of Star) of this paper, together with the Star index it needs (indexing time and index size). The authors' repository was trimmed and modified so that it builds and runs **only the Star method**.
 
 ## Results
 
@@ -12,14 +13,13 @@ We reproduce **Experiment II** (Star insertion time) of this paper, together wit
 
 ![Our Exp-II result](comparison/our_results/Exp-II.jpg)
 
-**Paper vs ours:**
+**Paper vs ours** (total insertion time; the paper gives Phase I / Phase II only as a chart, its Fig. 5, so we compare Phase I + Phase II with Table 3's Star insertion times):
 
 ![Exp-II: paper vs ours](comparison/report/exp2_comparison.png)
 
 | Metric | Ours / paper (typical) | Datasets within 0.8x-1.25x |
 |---|---:|---:|
-| Exp-II Phase I | 0.10x | 0 of 9 |
-| Exp-II Phase II | 0.061x | 1 of 9 |
+| Exp-II total insertion time (Phase I + II) | 0.15x | 1 of 9 |
 | Star indexing time | 1.20x | 5 of 9 |
 | Star index size | 1.07x | 8 of 9 |
 
@@ -34,7 +34,7 @@ We filtered those two on Kaggle's free tier instead (Orkut needed our GPU rewrit
 
 Back on the laptop, building the Star index then ran out of memory even on datasets smaller than Orkut. Indexing clearly needed far more memory than we had, and working around it on Kaggle was not sustainable, so the final run used a Google Cloud VM. 
 
-This attempt, including the Kaggle notebook, are in the [`local_experiment`](../../tree/local_experiment) branch.
+This attempt, including the Kaggle notebook, is in the [`local_attempt`](../../tree/local_experiment) branch.
 
 For reference, the paper ran on a Linux server with a Xeon E5-2630 v4 (2.2 GHz) and 256 GB of RAM.
 
@@ -66,7 +66,7 @@ More detail on the VM, RAM and disk use: [`cost_analysis/README.md`](cost_analys
 
 ## Reproduce
 
-On Ubuntu 24.04,  with 50 GB Disk space and 256GB of RAM:
+On Ubuntu 24.04,  with minimum 50 GB Disk space and 60GB of RAM:
 
 ```bash
 # 1. System packages: C++ compiler, download tools, tmux, bc

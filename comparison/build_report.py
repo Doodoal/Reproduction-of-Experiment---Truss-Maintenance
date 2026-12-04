@@ -6,7 +6,7 @@ Put it in the comparison/ folder and run:
     python3 build_report.py
 
 Only the Star method is compared. Inputs (paths relative to comparison/):
-  paper_results/Exp-II.csv        paper: Star insertion, Phase I / Phase II (ms)
+  paper_results/Exp-II.csv        paper: column 1 = Table 3 "Star Insertions" (ms)
   paper_results/Index-Size.csv    paper: Star index size per dataset
   paper_results/<Dataset>.log     paper: "Star indexing time: X ms"
   our_results/Exp-II.csv          ours (final run)
@@ -190,16 +190,44 @@ def grouped_log_bars(ax, labels, series, ylabel, title, zero_note=True):
     ax.set_axisbelow(True)
 
 
-def fig_exp2(plt, ds, paper, ours, path):
-    fig, axes = plt.subplots(2, 1, figsize=(10, 7))
-    for k, (ax, phase) in enumerate(zip(axes, ["Phase I", "Phase II"])):
-        grouped_log_bars(ax, ds,
-                         [("Paper", [paper.get(d, [None, None])[k] for d in ds], PAPER_C),
-                          ("Ours", [ours.get(d, [None, None])[k] for d in ds], OURS_C)],
-                         "time (ms, log scale)",
-                         "Exp-II, Star insertion: %s" % phase)
-        if k == 0:
-            ax.legend(frameon=False)
+def totals(table):
+    """{dataset: Phase I + Phase II} from an Exp-II.csv table (ms)."""
+    out = {}
+    for d, v in table.items():
+        a = v[0] if len(v) > 0 else None
+        b = v[1] if len(v) > 1 else None
+        out[d] = None if (a is None and b is None) else (a or 0.0) + (b or 0.0)
+    return out
+
+
+def fig_exp2(plt, ds, paper_tot, ours_table, path):
+    """Top: total insertion time, paper (Table 3) vs ours. Bottom: our phase split."""
+    ours_tot = totals(ours_table)
+    fig, axes = plt.subplots(2, 1, figsize=(10, 7.4))
+    ax = axes[0]
+    pv = [paper_tot.get(d) for d in ds]
+    ov = [ours_tot.get(d) for d in ds]
+    grouped_log_bars(ax, ds, [("Paper (Table 3, Star insertion)", pv, PAPER_C),
+                              ("Ours (Phase I + Phase II)", ov, OURS_C)],
+                     "time per star insertion (ms, log)",
+                     "Exp-II: total Star insertion time (label = ours / paper)")
+    for i, (p, o) in enumerate(zip(pv, ov)):
+        r = ratio(o, p)
+        if r is not None:
+            ax.text(i, max(p, o) * 1.6, fmt_ratio(r), ha="center", fontsize=8)
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi * 5)
+    ax.legend(frameon=False, loc="upper left", fontsize=8)
+
+    ax = axes[1]
+    grouped_log_bars(ax, ds,
+                     [("Phase I", [ours_table.get(d, [None, None])[0] for d in ds], OURS_C),
+                      ("Phase II", [ours_table.get(d, [None, None])[1] for d in ds],
+                       PHASE2_OURS_C)],
+                     "time (ms, log)",
+                     "Our split between the two phases (the paper gives this only as a "
+                     "chart, Fig. 5)")
+    ax.legend(frameon=False, loc="upper left", fontsize=8)
     fig.text(0.01, 0.005, "Hatched bar = recorded as 0 (below the 0.001 ms resolution "
              "of the script's output).", fontsize=8, color="#6b7280")
     fig.tight_layout(rect=(0, 0.02, 1, 1))
@@ -207,73 +235,40 @@ def fig_exp2(plt, ds, paper, ours, path):
     plt.close(fig)
 
 
-def fig_exp2_paper_style(plt, ds, paper, ours, path):
-    """Same layout as the project's drawFig.py, paper and ours side by side."""
-    import numpy as np
-    allv = [v for t in (paper, ours) for d in ds for v in t.get(d, []) if v]
-    floor = floor_for_log(allv)
-    lo = floor / 2
-    hi = max(allv) * 3 if allv else 10
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.4), sharey=True)
-    for ax, (name, table) in zip(axes, [("Paper", paper), ("Ours (final run)", ours)]):
-        x = np.arange(len(ds))
-        width = 0.4
-        x0 = x - 0.2
-        d1 = [table.get(d, [0, 0])[0] or floor for d in ds]
-        d2 = [table.get(d, [0, 0])[1] or floor for d in ds]
-        ax.bar(x0, d1, width=width, label="Phase I")
-        ax.bar(x0 + width, d2, width=width, label="Phase II")
-        ax.set_yscale("log")
-        ax.set_ylim(lo, hi)
-        ax.set_xticks(x0 + width / 2)
-        ax.set_xticklabels(ds, fontsize=8)
-        ax.set_title(name, loc="left", fontsize=10)
-        ax.grid(axis="y", alpha=0.3, which="both")
-        ax.set_axisbelow(True)
-    axes[0].set_ylabel("Time (ms)")
-    axes[0].legend(frameon=False)
-    fig.suptitle("Exp-II in the style of drawFig.py, same y-axis for both",
-                 x=0.01, ha="left", fontsize=10)
-    fig.tight_layout()
-    fig.savefig(path, dpi=140)
-    plt.close(fig)
-
-
-def fig_exp2_runs(plt, ds, paper, runs, path):
-    """Dot plot: paper vs each of our runs, per dataset, both phases."""
+def fig_exp2_runs(plt, ds, paper_tot, runs, path):
+    """Total insertion time: paper vs each of our runs."""
     import numpy as np
     markers = ["o", "s", "^", "D", "v"]
     colors = ["#2563eb", "#f97316", "#16a34a", "#9333ea", "#dc2626"]
-    fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
-    allv = [v for _, t in runs for d in ds for v in t.get(d, []) if v] + \
-           [v for d in ds for v in paper.get(d, []) if v]
+    run_tots = [(name, totals(t)) for name, t in runs]
+    allv = [v for _, t in run_tots for v in t.values() if v] + \
+           [v for v in paper_tot.values() if v]
     floor = floor_for_log(allv)
-    for k, (ax, phase) in enumerate(zip(axes, ["Phase I", "Phase II"])):
-        x = np.arange(len(ds))
-        pv = [paper.get(d, [None, None])[k] for d in ds]
-        ax.scatter(x, [v if v else floor for v in pv], marker="_", s=500,
-                   color="black", label="Paper", zorder=3, linewidths=2.5)
-        off = np.linspace(-0.25, 0.25, len(runs)) if len(runs) > 1 else [0]
-        for i, (name, t) in enumerate(runs):
-            vals = [t.get(d, [None, None])[k] for d in ds]
-            xs = [xi + off[i] for xi, v in zip(x, vals) if v is not None]
-            ys = [v if v else floor for v in vals if v is not None]
-            zeros = [v == 0 for v in vals if v is not None]
-            ax.scatter(xs, ys, marker=markers[i % 5], color=colors[i % 5], s=36,
-                       label=name, zorder=4,
-                       facecolors=["none" if z else colors[i % 5] for z in zeros])
-        ax.set_yscale("log")
-        ax.set_title("Exp-II %s: paper vs every run" % phase, loc="left", fontsize=10)
-        ax.set_ylabel("time (ms, log scale)")
-        ax.grid(axis="y", alpha=0.3, which="both")
-        ax.set_axisbelow(True)
-        if k == 0:
-            ax.legend(frameon=False, fontsize=8, ncol=len(runs) + 1)
-    axes[-1].set_xticks(np.arange(len(ds)))
-    axes[-1].set_xticklabels(ds)
+    fig, ax = plt.subplots(figsize=(10, 4.4))
+    x = np.arange(len(ds))
+    pv = [paper_tot.get(d) for d in ds]
+    ax.scatter(x, [v if v else floor for v in pv], marker="_", s=500, color="black",
+               label="Paper (Table 3)", zorder=3, linewidths=2.5)
+    off = np.linspace(-0.25, 0.25, len(run_tots)) if len(run_tots) > 1 else [0]
+    for i, (name, t) in enumerate(run_tots):
+        vals = [t.get(d) for d in ds]
+        xs = [xi + off[i] for xi, v in zip(x, vals) if v is not None]
+        ys = [v if v else floor for v in vals if v is not None]
+        zeros = [v == 0 for v in vals if v is not None]
+        ax.scatter(xs, ys, marker=markers[i % 5], s=36, label=name, zorder=4,
+                   edgecolors=colors[i % 5],
+                   facecolors=["none" if z else colors[i % 5] for z in zeros])
+    ax.set_yscale("log")
+    ax.set_xticks(x)
+    ax.set_xticklabels(ds)
+    ax.set_ylabel("time per star insertion (ms, log)")
+    ax.set_title("Total Star insertion time: paper vs every run", loc="left", fontsize=10)
+    ax.grid(axis="y", alpha=0.3, which="both")
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper left")
     fig.text(0.01, 0.005, "Hollow marker = recorded as 0 (below the output resolution).",
              fontsize=8, color="#6b7280")
-    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path, dpi=140)
     plt.close(fig)
 
@@ -332,6 +327,9 @@ def fig_ratio_overview(plt, ds, metrics, path):
 
 
 # =================================================================== main
+
+
+# =================================================================== main
 def main():
     ap = argparse.ArgumentParser(description="Compare Star results: paper vs ours.")
     ap.add_argument("--our-index-unit", choices=["s", "ms"], default="s")
@@ -347,8 +345,13 @@ def main():
     size_div = 1024.0 * 1024.0 if args.size_unit == "MiB" else 1e6
 
     # ---------------------------------------------------------------- load
+    # paper_results/Exp-II.csv: its first column equals Table 3 "Star Insertions"
+    # (total time per star insertion); its second column is Table 3 "Star
+    # Deletions", which is not used.
     paper_e2, _ = read_table_csv(os.path.join(comp, "paper_results", "Exp-II.csv"))
+    paper_tot = {d: v[0] for d, v in paper_e2.items() if v}
     ours_e2, _ = read_table_csv(os.path.join(comp, "our_results", "Exp-II.csv"))
+    ours_tot = totals(ours_e2)
     paper_size_t, _ = read_table_csv(os.path.join(comp, "paper_results", "Index-Size.csv"))
     ds = [d for d in DATASETS if d in paper_e2 or d in ours_e2 or d in paper_size_t]
     ds += [d for d in list(paper_e2) + list(ours_e2) if d not in ds]
@@ -366,7 +369,13 @@ def main():
             gap = os.path.getmtime(f) - os.path.getmtime(fs)
             ts_check[d] = gap if gap > 0 else None
 
-    # how many query sets exist per dataset (private_1.txt, private_2.txt, ...)
+    # settings of the final run, and how many query sets exist
+    n_repeat = None
+    try:
+        with open(os.path.join(repro, "repeat.txt")) as f:
+            n_repeat = int(f.read().strip())
+    except (OSError, ValueError):
+        pass
     qsets = []
     for d in ds:
         qdir = os.path.join(data_dir, d + "_query")
@@ -387,8 +396,7 @@ def main():
     runs.append(("Final run (our_results)", ours_e2))
 
     # ---------------------------------------------------------------- ratios
-    r_p1 = {d: ratio(ours_e2.get(d, [None, None])[0], paper_e2.get(d, [None, None])[0]) for d in ds}
-    r_p2 = {d: ratio(ours_e2.get(d, [None, None])[1], paper_e2.get(d, [None, None])[1]) for d in ds}
+    r_tot = {d: ratio(ours_tot.get(d), paper_tot.get(d)) for d in ds}
     r_it = {d: ratio(our_time[d], paper_time[d]) for d in ds}
     r_is = {d: ratio(our_size[d], paper_size[d]) for d in ds}
 
@@ -396,12 +404,10 @@ def main():
     figs = {}
     try:
         plt = plt_setup()
-        fig_exp2(plt, ds, paper_e2, ours_e2, os.path.join(out, "exp2_comparison.png"))
+        fig_exp2(plt, ds, paper_tot, ours_e2, os.path.join(out, "exp2_comparison.png"))
         figs["exp2"] = "exp2_comparison.png"
-        fig_exp2_paper_style(plt, ds, paper_e2, ours_e2, os.path.join(out, "exp2_side_by_side.png"))
-        figs["exp2_style"] = "exp2_side_by_side.png"
         if len(runs) > 1:
-            fig_exp2_runs(plt, ds, paper_e2, runs, os.path.join(out, "exp2_all_runs.png"))
+            fig_exp2_runs(plt, ds, paper_tot, runs, os.path.join(out, "exp2_all_runs.png"))
             figs["runs"] = "exp2_all_runs.png"
         fig_pair(plt, ds, [paper_time[d] / 1000 if paper_time[d] else None for d in ds],
                  [our_time[d] / 1000 if our_time[d] else None for d in ds],
@@ -413,12 +419,16 @@ def main():
                  "Star index size (label above bars = ours / paper)",
                  os.path.join(out, "index_size.png"))
         figs["size"] = "index_size.png"
-        fig_ratio_overview(plt, ds, [("Exp-II Phase I", r_p1), ("Exp-II Phase II", r_p2),
+        fig_ratio_overview(plt, ds, [("Exp-II total insertion time", r_tot),
                                      ("Indexing time", r_it), ("Index size", r_is)],
                            os.path.join(out, "ratio_overview.png"))
         figs["ratio"] = "ratio_overview.png"
     except ImportError:
         print("matplotlib not found: activate the .venv to get the charts.")
+    # remove a chart from older versions of this script that no longer applies
+    old = os.path.join(out, "exp2_side_by_side.png")
+    if os.path.isfile(old):
+        os.remove(old)
 
     copied = []
     for name in ["Exp-II.jpg", "ram_timeline.png", "ram_by_step.png", "disk_usage.png"]:
@@ -450,8 +460,7 @@ def main():
     L.append("")
     L.append(md_table(["Metric", "Typical ratio (geometric mean)", "Lowest", "Highest",
                        "Within 0.8x-1.25x"],
-                      [summary_line("Exp-II Phase I", r_p1),
-                       summary_line("Exp-II Phase II", r_p2),
+                      [summary_line("Exp-II total insertion time", r_tot),
                        summary_line("Star indexing time", r_it),
                        summary_line("Star index size", r_is)]))
     L.append("")
@@ -462,38 +471,41 @@ def main():
     # Exp-II
     L.append("## Exp-II: Star insertion time")
     L.append("")
-    L.append("Average time per query in milliseconds, from `Exp-II.csv` (paper: "
-             "`paper_results/`, ours: the final run in `our_results/`).")
+    L.append("The paper shows the Phase I / Phase II split only as a chart (Fig. 5), "
+             "without numbers. Its exact numbers are the **total** time per star "
+             "insertion, in Table 3 (\"Star Insertions\", Star column). We therefore "
+             "compare our **Phase I + Phase II** with that total. In "
+             "`paper_results/Exp-II.csv`, the first column holds these Table 3 insertion "
+             "times; the second column holds Table 3's *deletion* times and is not used.")
     L.append("")
     rows = []
     for d in ds:
-        p = paper_e2.get(d, [None, None])
         o = ours_e2.get(d, [None, None])
-        rows.append((d, fmt_num(p[0]), fmt_num(o[0]), fmt_ratio(r_p1[d]),
-                     fmt_num(p[1]), fmt_num(o[1]), fmt_ratio(r_p2[d])))
-    L.append(md_table(["Dataset", "Phase I paper", "Phase I ours", "Ratio",
-                       "Phase II paper", "Phase II ours", "Ratio"], rows))
+        rows.append((d, fmt_num(paper_tot.get(d)), fmt_num(o[0]), fmt_num(o[1]),
+                     fmt_num(ours_tot.get(d)), fmt_ratio(r_tot[d])))
+    L.append(md_table(["Dataset", "Paper total (ms)", "Ours Phase I", "Ours Phase II",
+                       "Ours total (ms)", "Ratio"], rows))
     L.append("")
-    for key in ("exp2", "exp2_style"):
-        if key in figs:
-            L.append("![%s](%s)" % (key, figs[key]))
-            L.append("")
+    if "exp2" in figs:
+        L.append("![exp2](%s)" % figs["exp2"])
+        L.append("")
     L.append("Reading these numbers:")
     L.append("")
-    L.append("- The script writes times with 3 decimals (0.001 ms = 1 microsecond). Many of "
-             "our values are at or near that limit, so they're only accurate to about "
-             "±0.001 ms, and values written as `0` have no ratio (`n/a`).")
-    L.append("- Exp-II averages over `repeat.txt` queries (1 in both the paper and our final "
-             "run), so each number comes from a single random query and can vary a lot "
-             "from run to run.")
+    L.append("- The paper averages 100 star insertions per dataset (Section 7). Our final "
+             "run averages **%s** (`repeat.txt`), so each of our numbers comes from %s "
+             "and can vary a lot from run to run."
+             % (n_repeat if n_repeat is not None else "?",
+                "a single random star" if n_repeat == 1 else "fewer stars"))
+    L.append("- The scripts write times with 3 decimals (0.001 ms = 1 microsecond). Many "
+             "of our values are at or near that limit, so they're only accurate to about "
+             "±0.001 ms.")
     L.append("- Different hardware (CPU, memory speed) also shifts absolute times.")
     L.append("")
     if "runs" in figs:
         L.append("### All our runs")
         L.append("")
-        L.append("Every Exp-II run we made, against the paper (black line). Only the final "
-                 "run is used in the tables above; the others are shown to illustrate the "
-                 "run-to-run variation.")
+        L.append("Total insertion time of every Exp-II run we made, against the paper "
+                 "(black line). Only the final run is used in the tables above.")
         L.append("")
         L.append("![all runs](%s)" % figs["runs"])
         L.append("")
@@ -501,29 +513,19 @@ def main():
             L.append("**\\* Invalid runs.** The query folders (`data/<Dataset>_query/`) only "
                      "contain %d query set(s) (`private_1.txt`, `queryN_1.txt`), because "
                      "the queries were generated with `repeat.txt` = %d when the indexes "
-                     "were built. The %s run(s) asked for more queries than exist: the extra runs "
-                     "found no query file, added nothing to the total, but `avgMul.sh` "
-                     "still divided by N. Their averages are therefore about 1/N of the "
-                     "real value, which is exactly what the table shows. To run with "
-                     "N > 1, regenerate the queries with the new `repeat.txt` first "
-                     "(`randomPs.sh` in `data/buildAllIndex.sh`)."
-                     % (n_queries, n_queries,
-                        " and ".join("N = %d" % n for _, n in diluted)))
+                     "were built. The %s run(s) asked for more queries than exist: the "
+                     "extra runs found no query file, added nothing to the total, but "
+                     "`avgMul.sh` still divided by N. Their averages are therefore about "
+                     "1/N of the real value. To run with N > 1, regenerate the queries "
+                     "with the new `repeat.txt` first (`randomPs.sh` in "
+                     "`data/buildAllIndex.sh`, which `master.sh` runs)."
+                     % (n_queries, n_queries, " and ".join("N = %d" % n for _, n in diluted)))
             L.append("")
-        rows = []
-        for d in ds:
-            row = [d, "%s / %s" % (fmt_num(paper_e2.get(d, [None, None])[0]),
-                                   fmt_num(paper_e2.get(d, [None, None])[1]))]
-            for _, t in runs:
-                v = t.get(d, [None, None])
-                row.append("%s / %s" % (fmt_num(v[0]), fmt_num(v[1])))
-            rows.append(row)
-        L.append(md_table(["Dataset", "Paper (I / II)"] + ["%s (I / II)" % n for n, _ in runs],
-                          rows))
-        L.append("")
 
     # Indexing time
     L.append("## Star indexing time")
+    L.append("")
+    L.append("Paper: Table 3, \"Indexing Time\", Star column.")
     L.append("")
     if args.our_index_unit == "s":
         L.append("> **Unit correction.** `data/buildAllIndex.sh` divides the program's "
@@ -552,8 +554,8 @@ def main():
     # Index size
     L.append("## Star index size")
     L.append("")
-    L.append("Paper: `Index-Size.csv`. Ours: size of `data/<Dataset>.myG` (the index of the "
-             "full graph), in %s (%s bytes)."
+    L.append("Paper: Table 3, \"Index Size (MB)\", Star column. Ours: size of "
+             "`data/<Dataset>.myG` (the index of the full graph), in %s (%s bytes)."
              % (args.size_unit, "1,048,576" if args.size_unit == "MiB" else "1,000,000"))
     L.append("")
     rows = []
@@ -577,10 +579,12 @@ def main():
     if copied:
         L.append("## Appendix: our run")
         L.append("")
-        L.append("These charts come from `our_results/` and have no equivalent in the "
-                 "paper. See `our_results/report.md` for the machine and resource details.")
+        L.append("These charts come from `our_results/` and have no equivalent with numbers "
+                 "in the paper. See `our_results/report.md` for the machine and resource "
+                 "details.")
         L.append("")
-        titles = {"Exp-II.jpg": "Exp-II as drawn by the project's drawFig.py",
+        titles = {"Exp-II.jpg": "Exp-II as drawn by the project's drawFig.py "
+                                "(compare visually with the paper's Fig. 5)",
                   "ram_timeline.png": "RAM over time", "ram_by_step.png": "Peak RAM by step",
                   "disk_usage.png": "Disk usage"}
         for name in copied:
@@ -593,18 +597,16 @@ def main():
     with open(os.path.join(out, "report.md"), "w") as f:
         f.write(report)
 
-    # also save the merged numbers
     with open(os.path.join(out, "comparison.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["dataset", "exp2_phase1_paper_ms", "exp2_phase1_ours_ms", "phase1_ratio",
-                    "exp2_phase2_paper_ms", "exp2_phase2_ours_ms", "phase2_ratio",
+        w.writerow(["dataset", "insertion_paper_ms", "ours_phase1_ms", "ours_phase2_ms",
+                    "insertion_ours_ms", "insertion_ratio",
                     "index_time_paper_ms", "index_time_ours_ms", "index_time_ratio",
                     "index_size_paper_" + args.size_unit, "index_size_ours_" + args.size_unit,
                     "index_size_ratio"])
         for d in ds:
-            p = paper_e2.get(d, [None, None])
             o = ours_e2.get(d, [None, None])
-            w.writerow([d, p[0], o[0], r_p1[d], p[1], o[1], r_p2[d],
+            w.writerow([d, paper_tot.get(d), o[0], o[1], ours_tot.get(d), r_tot[d],
                         paper_time[d], our_time[d], r_it[d],
                         paper_size[d], our_size[d], r_is[d]])
 
