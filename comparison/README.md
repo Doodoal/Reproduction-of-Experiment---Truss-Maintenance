@@ -1,6 +1,6 @@
 # Star: paper vs our reproduction
 
-Generated 2026-12-04 13:57 by `build_report.py`. Only the **Star** method is compared.
+Generated 2026-12-04 14:15 by `build_report.py`. Only the **Star** method is compared. Figures and the merged numbers (`comparison.csv`) are in `assets/`.
 
 Ratios are **ours / paper**: 1x means identical, below 1x means ours is lower (faster or smaller), above 1x means higher.
 
@@ -12,7 +12,7 @@ Ratios are **ours / paper**: 1x means identical, below 1x means ours is lower (f
 | Star indexing time | 1.20x | 0.83x | 2.22x | 5/9 |
 | Star index size | - | - | - | 0/9 |
 
-![ratio overview](ratio_overview.png)
+![ratio overview](assets/ratio_overview.png)
 
 ## Exp-II: Star insertion time
 
@@ -30,7 +30,7 @@ The paper shows the Phase I / Phase II split only as a chart (Fig. 5), without n
 | Orkut | 6.35 | 0.083 | 0.033 | 0.116 | 0.018x |
 | Wise | 0.490 | 0.075 | 0.001 | 0.076 | 0.16x |
 
-![exp2](exp2_comparison.png)
+![exp2](assets/exp2_comparison.png)
 
 Reading these numbers:
 
@@ -42,7 +42,7 @@ Reading these numbers:
 
 Total insertion time of every Exp-II run we made, against the paper (black line). Only the final run is used in the tables above.
 
-![all runs](exp2_all_runs.png)
+![all runs](assets/exp2_all_runs.png)
 
 **\* Invalid runs.** The query folders (`data/<Dataset>_query/`) only contain 1 query set(s) (`private_1.txt`, `queryN_1.txt`), because the queries were generated with `repeat.txt` = 1 when the indexes were built. The N = 5 and N = 10 run(s) asked for more queries than exist: the extra runs found no query file, added nothing to the total, but `avgMul.sh` still divided by N. Their averages are therefore about 1/N of the real value. To run with N > 1, regenerate the queries with the new `repeat.txt` first (`randomPs.sh` in `data/buildAllIndex.sh`, which `master.sh` runs).
 
@@ -66,7 +66,7 @@ Paper: Table 3, "Indexing Time", Star column.
 
 The timestamp check is approximate: for the first datasets, the original script also built other methods' indexes between the two files, which makes the gap longer than the Star build alone.
 
-![indexing time](index_time.png)
+![indexing time](assets/index_time.png)
 
 ## Star index size
 
@@ -84,7 +84,7 @@ Paper: Table 3, "Index Size (MB)", Star column. Ours: size of `data/<Dataset>.my
 | Orkut | 1,387 | - | n/a |
 | Wise | 4,985 | - | n/a |
 
-![index size](index_size.png)
+![index size](assets/index_size.png)
 
 ## Appendix: our run
 
@@ -92,17 +92,17 @@ These charts come from `our_results/` and have no equivalent with numbers in the
 
 **Exp-II as drawn by the project's drawFig.py (compare visually with the paper's Fig. 5)**
 
-![Exp-II.jpg](ours_Exp-II.jpg)
+![Exp-II.jpg](assets/ours_Exp-II.jpg)
 
 **RAM over time**
 
-![ram_timeline.png](ours_ram_timeline.png)
+![ram_timeline.png](assets/ours_ram_timeline.png)
 
 **Peak RAM by step**
 
-![ram_by_step.png](ours_ram_by_step.png)
+![ram_by_step.png](assets/ours_ram_by_step.png)
 
 **Disk usage**
 
-![disk_usage.png](ours_disk_usage.png)
+![disk_usage.png](assets/ours_disk_usage.png)
 

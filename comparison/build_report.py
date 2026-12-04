@@ -15,7 +15,9 @@ Only the Star method is compared. Inputs (paths relative to comparison/):
   ../reproduce-exp-result/data/<Dataset>.myG   our Star index (its size)
   ../reproduce-exp-result/<run>/Exp-II.csv     extra runs (optional chart)
 
-Output: report/ (next to this script) with report.md and all figures.
+Output (next to this script, in comparison/):
+  README.md     the comparison report
+  assets/       its figures, the copied charts of our run, and comparison.csv
 
 Options:
   --our-index-unit s|ms   unit of the number in OUR data/*.log (default: s).
@@ -24,6 +26,7 @@ Options:
   --size-unit MiB|MB      unit of the paper's "Index Size (MB)" (default: MiB,
                           i.e. 1,048,576 bytes; this is what matches the files).
   --no-extra-runs         leave out the extra runs chart.
+  --assets NAME           folder for figures and data (default: assets).
 Needs matplotlib (already in the project's .venv).
 """
 
@@ -327,20 +330,23 @@ def fig_ratio_overview(plt, ds, metrics, path):
 
 
 # =================================================================== main
-
-
-# =================================================================== main
 def main():
     ap = argparse.ArgumentParser(description="Compare Star results: paper vs ours.")
     ap.add_argument("--our-index-unit", choices=["s", "ms"], default="s")
     ap.add_argument("--size-unit", choices=["MiB", "MB"], default="MiB")
     ap.add_argument("--no-extra-runs", action="store_true")
-    ap.add_argument("--out", default=None, help="output folder (default: report/)")
+    ap.add_argument("--assets", default="assets",
+                    help="folder (inside comparison/) for figures and data")
     args = ap.parse_args()
 
     comp, repro = find_dirs()
-    out = args.out or os.path.join(comp, "report")
+    out = os.path.join(comp, args.assets)   # figures, copied charts, comparison.csv
     os.makedirs(out, exist_ok=True)
+    readme_path = os.path.join(comp, "README.md")
+
+    def link(name):
+        """Path of an asset as seen from README.md."""
+        return "%s/%s" % (args.assets, name)
     data_dir = os.path.join(repro, "data")
     size_div = 1024.0 * 1024.0 if args.size_unit == "MiB" else 1e6
 
@@ -425,10 +431,6 @@ def main():
         figs["ratio"] = "ratio_overview.png"
     except ImportError:
         print("matplotlib not found: activate the .venv to get the charts.")
-    # remove a chart from older versions of this script that no longer applies
-    old = os.path.join(out, "exp2_side_by_side.png")
-    if os.path.isfile(old):
-        os.remove(old)
 
     copied = []
     for name in ["Exp-II.jpg", "ram_timeline.png", "ram_by_step.png", "disk_usage.png"]:
@@ -449,8 +451,9 @@ def main():
     L = []
     L.append("# Star: paper vs our reproduction")
     L.append("")
-    L.append("Generated %s by `build_report.py`. Only the **Star** method is compared."
-             % datetime.now().strftime("%Y-%m-%d %H:%M"))
+    L.append("Generated %s by `build_report.py`. Only the **Star** method is compared. "
+             "Figures and the merged numbers (`comparison.csv`) are in `%s/`."
+             % (datetime.now().strftime("%Y-%m-%d %H:%M"), args.assets))
     L.append("")
     L.append("Ratios are **ours / paper**: 1x means identical, below 1x means ours is "
              "lower (faster or smaller), above 1x means higher.")
@@ -465,7 +468,7 @@ def main():
                        summary_line("Star index size", r_is)]))
     L.append("")
     if "ratio" in figs:
-        L.append("![ratio overview](%s)" % figs["ratio"])
+        L.append("![ratio overview](%s)" % link(figs["ratio"]))
         L.append("")
 
     # Exp-II
@@ -487,7 +490,7 @@ def main():
                        "Ours total (ms)", "Ratio"], rows))
     L.append("")
     if "exp2" in figs:
-        L.append("![exp2](%s)" % figs["exp2"])
+        L.append("![exp2](%s)" % link(figs["exp2"]))
         L.append("")
     L.append("Reading these numbers:")
     L.append("")
@@ -507,7 +510,7 @@ def main():
         L.append("Total insertion time of every Exp-II run we made, against the paper "
                  "(black line). Only the final run is used in the tables above.")
         L.append("")
-        L.append("![all runs](%s)" % figs["runs"])
+        L.append("![all runs](%s)" % link(figs["runs"]))
         L.append("")
         if diluted:
             L.append("**\\* Invalid runs.** The query folders (`data/<Dataset>_query/`) only "
@@ -548,7 +551,7 @@ def main():
              "makes the gap longer than the Star build alone.")
     L.append("")
     if "time" in figs:
-        L.append("![indexing time](%s)" % figs["time"])
+        L.append("![indexing time](%s)" % link(figs["time"]))
         L.append("")
 
     # Index size
@@ -572,7 +575,7 @@ def main():
                  "preprocessing)." % ", ".join(off))
         L.append("")
     if "size" in figs:
-        L.append("![index size](%s)" % figs["size"])
+        L.append("![index size](%s)" % link(figs["size"]))
         L.append("")
 
     # Appendix
@@ -590,11 +593,11 @@ def main():
         for name in copied:
             L.append("**%s**" % titles.get(name, name))
             L.append("")
-            L.append("![%s](ours_%s)" % (name, name))
+            L.append("![%s](%s)" % (name, link("ours_" + name)))
             L.append("")
 
     report = "\n".join(L) + "\n"
-    with open(os.path.join(out, "report.md"), "w") as f:
+    with open(readme_path, "w") as f:
         f.write(report)
 
     with open(os.path.join(out, "comparison.csv"), "w", newline="") as f:
@@ -611,8 +614,8 @@ def main():
                         paper_size[d], our_size[d], r_is[d]])
 
     print(report)
-    print("Saved to %s/ (report.md, comparison.csv, %d figures)"
-          % (out, len(figs) + len(copied)))
+    print("Saved %s, plus comparison.csv and %d figures in %s/"
+          % (readme_path, len(figs) + len(copied), out))
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ Put it in <repo root>/cost_analysis/ and run:
     python3 build_cost_readme.py --uptime-hours 30   # if running time can't be read
 
 Writes, in the same folder:
-  report.md            the summary
+  README.md            the summary
   ram_all_runs.png     RAM over every monitored run (needs matplotlib)
   uptime_by_boot.csv   each boot of the VM, its running time and cost
 
@@ -454,10 +454,10 @@ def main():
         L.append("")
 
     text = "\n".join(L) + "\n"
-    with open(os.path.join(HERE, "report.md"), "w") as f:
+    with open(os.path.join(HERE, "README.md"), "w") as f:
         f.write(text)
     print(text)
-    print("Saved report.md%s and uptime_by_boot.csv in %s"
+    print("Saved README.md%s and uptime_by_boot.csv in %s"
           % (", ram_all_runs.png" if has_chart else "", HERE))
 
 

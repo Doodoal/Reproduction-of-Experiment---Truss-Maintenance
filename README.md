@@ -23,7 +23,7 @@ We reproduce **Experiment II** (Evaluation of two phases of Star) of this paper.
 | Star indexing time | 1.20x | 5 of 9 |
 | Star index size | 1.07x | 8 of 9 |
 
-Index size and indexing time match the paper closely. Full comparison: [`comparison/report/report.md`](comparison/report/report.md).
+Index size and indexing time match the paper closely. Full comparison: [`comparison/README.md`](comparison/README.md).
 
 ## Machines
 
