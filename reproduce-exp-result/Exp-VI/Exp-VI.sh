@@ -35,4 +35,4 @@ do
 done
 rm oldGraph.txt graph.myG graph.order
 
-python drawFig.py
+python3 drawFig.py

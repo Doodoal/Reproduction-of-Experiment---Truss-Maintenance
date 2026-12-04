@@ -13,7 +13,7 @@ do
 
 	#  generate queries
 	cd query/
-	python ../addTime.py ../../data/$dataset.txt ../../data/apat63_99.txt $indexEnd $batNum >/dev/null
+	python3 ../addTime.py ../../data/$dataset.txt ../../data/apat63_99.txt $indexEnd $batNum >/dev/null
 	cd ..
 
 	# build index
@@ -51,4 +51,4 @@ do
 done
 rm $logFile graph.txt graph.myG graph.order graph-before.truss
 
-python drawFig.py
+python3 drawFig.py

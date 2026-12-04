@@ -17,4 +17,4 @@ do
 	echo $resultLine >> $output
 done
 
-python drawFig.py
+python3 drawFig.py

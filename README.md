@@ -9,7 +9,7 @@ This folder contains all codes and experimental scripts of paper "Efficient Star
 * * Datasets: Download links of all datasets used in the paper can be found in the README in folder "reproduce-exp-result".
 
 ## Dependencies : ##
-* **software**: Oracle Linux 8.7 (64-bit), gcc version 8.5.0 20210514 (Red Hat 8.5.0-16.0.2) (GCC), Python 3.8.17
+* **software**: Oracle Linux 8.7 (64-bit), gcc version 8.5.0 20210514 (Red Hat 8.5.0-16.0.2) (GCC), python3 3.8.17
 * **hardware**: Xeon E5-2630 v4 @ 2.2GHz (2S/10C) / 256GB RAM / 128GB SWAP
 
 ## Minimum system requirements : ##

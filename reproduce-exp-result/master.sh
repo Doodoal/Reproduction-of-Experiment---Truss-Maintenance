@@ -33,7 +33,7 @@ rm as-skitter.txt
 wget http://snap.stanford.edu/data/cit-Patents.txt.gz
 gzip -d cit-Patents.txt.gz
 cat cit-Patents.txt | grep -v '#' | sed 's/\t/ /g' > temp.txt
-python ../filter.py temp.txt Patents.txt
+python3 ../filter.py temp.txt Patents.txt
 rm cit-Patents.txt temp.txt
 wget https://data.nber.org/patents/apat63_99.zip
 unzip apat63_99.zip
@@ -42,19 +42,19 @@ rm apat63_99.zip
 wget http://snap.stanford.edu/data/soc-pokec-relationships.txt.gz
 gzip -d soc-pokec-relationships.txt.gz
 cat soc-pokec-relationships.txt | grep -v '#' | sed 's/\t/ /g' > temp.txt
-python ../filter.py temp.txt Pokec.txt
+python3 ../filter.py temp.txt Pokec.txt
 rm soc-pokec-relationships.txt temp.txt
 # LJ
 wget http://snap.stanford.edu/data/soc-LiveJournal1.txt.gz
 gzip -d soc-LiveJournal1.txt.gz
 cat soc-LiveJournal1.txt | grep -v '#' | sed 's/\t/ /g' > temp.txt
-python ../filter.py temp.txt LJ.txt
+python3 ../filter.py temp.txt LJ.txt
 rm soc-LiveJournal1.txt temp.txt
 # Orkut
 wget http://snap.stanford.edu/data/bigdata/communities/com-orkut.ungraph.txt.gz
 gzip -d com-orkut.ungraph.txt.gz
 cat com-orkut.ungraph.txt | grep -v '#' | sed 's/\t/ /g' > temp.txt
-python ../filter.py temp.txt Orkut.txt
+python3 ../filter.py temp.txt Orkut.txt
 rm com-orkut.ungraph.txt temp.txt
 # Wise
 wget 'https://cloud.comp.hkbu.edu.hk/public.php?service=files&t=72e3936f559aedcdb6986c04c328d64e&download' -O Wise.tar.gz

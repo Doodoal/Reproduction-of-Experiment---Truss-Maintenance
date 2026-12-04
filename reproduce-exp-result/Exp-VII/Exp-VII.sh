@@ -12,7 +12,7 @@ echo $header >> $output
 
 for dataset in ${datasets[@]}
 do
-	python divideG.py ../data/$dataset".txt" graph
+	python3 divideG.py ../data/$dataset".txt" graph
 	cp ../data/$dataset".txt" ./graph_1_0.txt
 	resultLine="$dataset"
 	for subgraph in ${subGraphLs[@]}
@@ -36,4 +36,4 @@ do
 	echo $resultLine >> $output
 done
 rm *.txt oldGraph.myG graph.myG 
-python drawFig.py
+python3 drawFig.py
