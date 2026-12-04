@@ -66,7 +66,7 @@ More detail on the VM, RAM and disk use: [`cost_analysis/README.md`](cost_analys
 
 ## Reproduce
 
-On Ubuntu 24.04,  with minimum 50 GB Disk space and 60GB of RAM:
+On Ubuntu 24.04,  with 50 GB Disk space and 256GB of RAM:
 
 ```bash
 # 1. System packages: C++ compiler, download tools, tmux, bc
