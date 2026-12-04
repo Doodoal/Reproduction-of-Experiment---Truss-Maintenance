@@ -1,12 +1,12 @@
 **/data/*.txt
 **/data/*.gz
-**/data/*.log
+#**/data/*.log
 
-data/*.txt
-data/*.gz
-data/*.log
+#**/data/**/*.txt
+
 *.out
 *.o
 *.myG
-*.txt
-*:Zone.Identifier
+*.order
+*.truss
+

@@ -1,0 +1,42 @@
+timestamp,system_used_gb,tree_rss_gb,n_processes,biggest_process_gb,biggest_process
+2026-12-04 08:19:05,7.804,,0,0.000,
+2026-12-04 08:19:10,7.392,,0,0.000,
+2026-12-04 08:19:15,13.364,3.884,61,0.278,../ballsIns.out ../data/DBLP_sample.myG ../data/DBLP_query/private_33.txt ../data/DBLP_query/queryN_33.txt
+2026-12-04 08:19:20,29.366,13.968,62,1.205,../ballsIns.out ../data/Skitter_sample.myG ../data/Skitter_query/private_6.txt ../data/Skitter_query/queryN_6.txt
+2026-12-04 08:19:25,34.280,18.729,62,1.403,../ballsIns.out ../data/Skitter_sample.myG ../data/Skitter_query/private_50.txt ../data/Skitter_query/queryN_50.txt
+2026-12-04 08:19:30,32.161,13.249,38,1.395,../ballsIns.out ../data/Skitter_sample.myG ../data/Skitter_query/private_91.txt ../data/Skitter_query/queryN_91.txt
+2026-12-04 08:19:35,43.047,30.588,62,1.763,../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_13.txt ../data/Patents_query/queryN_13.txt
+2026-12-04 08:19:40,43.009,26.078,62,1.928,../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_18.txt ../data/Patents_query/queryN_18.txt
+2026-12-04 08:19:45,38.257,23.967,62,2.114,../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_36.txt ../data/Patents_query/queryN_36.txt
+2026-12-04 08:19:50,42.145,26.320,62,2.076,../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_43.txt ../data/Patents_query/queryN_43.txt
+2026-12-04 08:19:55,39.741,27.164,62,2.041,../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_63.txt ../data/Patents_query/queryN_63.txt
+2026-12-04 08:20:00,37.246,23.014,62,1.928,../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_71.txt ../data/Patents_query/queryN_71.txt
+2026-12-04 08:20:05,39.329,25.053,50,2.183,../ballsIns.out ../data/Patents_sample.myG ../data/Patents_query/private_93.txt ../data/Patents_query/queryN_93.txt
+2026-12-04 08:20:10,23.455,10.020,62,0.512,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_16.txt ../data/Pokec_query/queryN_16.txt
+2026-12-04 08:20:15,59.793,44.908,62,2.440,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_10.txt ../data/Pokec_query/queryN_10.txt
+2026-12-04 08:20:20,45.977,35.185,62,2.549,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_21.txt ../data/Pokec_query/queryN_21.txt
+2026-12-04 08:20:25,47.871,36.293,62,2.771,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_39.txt ../data/Pokec_query/queryN_39.txt
+2026-12-04 08:20:30,44.737,30.833,62,2.543,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_52.txt ../data/Pokec_query/queryN_52.txt
+2026-12-04 08:20:36,46.438,33.180,62,2.675,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_66.txt ../data/Pokec_query/queryN_66.txt
+2026-12-04 08:20:41,48.133,34.591,62,2.649,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_83.txt ../data/Pokec_query/queryN_83.txt
+2026-12-04 08:20:46,31.814,8.992,14,2.517,../ballsIns.out ../data/Pokec_sample.myG ../data/Pokec_query/private_99.txt ../data/Pokec_query/queryN_99.txt
+2026-12-04 08:20:51,57.330,45.333,62,2.512,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_9.txt ../data/LJ_query/queryN_9.txt
+2026-12-04 08:20:56,105.314,94.344,62,5.362,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_9.txt ../data/LJ_query/queryN_9.txt
+2026-12-04 08:21:01,73.929,55.657,62,4.616,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_18.txt ../data/LJ_query/queryN_18.txt
+2026-12-04 08:21:06,76.405,64.425,62,4.349,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_25.txt ../data/LJ_query/queryN_25.txt
+2026-12-04 08:21:11,67.691,45.526,62,4.616,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_21.txt ../data/LJ_query/queryN_21.txt
+2026-12-04 08:21:16,80.384,64.240,62,5.401,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_40.txt ../data/LJ_query/queryN_40.txt
+2026-12-04 08:21:21,90.713,74.264,62,5.358,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_52.txt ../data/LJ_query/queryN_52.txt
+2026-12-04 08:21:26,78.379,63.355,62,4.959,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_53.txt ../data/LJ_query/queryN_53.txt
+2026-12-04 08:21:31,77.009,63.459,62,5.340,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_61.txt ../data/LJ_query/queryN_61.txt
+2026-12-04 08:21:36,73.440,59.669,62,4.862,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_73.txt ../data/LJ_query/queryN_73.txt
+2026-12-04 08:21:41,86.324,71.360,62,5.006,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_76.txt ../data/LJ_query/queryN_76.txt
+2026-12-04 08:21:46,70.590,52.005,62,5.228,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_89.txt ../data/LJ_query/queryN_89.txt
+2026-12-04 08:21:51,53.004,34.150,29,5.124,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_94.txt ../data/LJ_query/queryN_94.txt
+2026-12-04 08:21:56,29.575,4.625,5,4.616,../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_100.txt ../data/LJ_query/queryN_100.txt
+2026-12-04 08:22:01,80.178,69.138,62,3.633,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_14.txt ../data/Orkut_query/queryN_14.txt
+2026-12-04 08:22:06,124.618,114.326,62,6.279,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_14.txt ../data/Orkut_query/queryN_14.txt
+2026-12-04 08:22:11,169.240,159.531,62,8.985,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_13.txt ../data/Orkut_query/queryN_13.txt
+2026-12-04 08:22:16,214.140,205.308,62,11.716,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_9.txt ../data/Orkut_query/queryN_9.txt
+2026-12-04 08:22:21,229.434,221.277,62,12.683,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_9.txt ../data/Orkut_query/queryN_9.txt
+2026-12-04 08:22:26,250.906,246.826,62,14.204,../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_9.txt ../data/Orkut_query/queryN_9.txt

@@ -1,0 +1,37 @@
+RAM monitor summary (running)
+Updated:   2026-12-04 08:22:01
+Watching:  processes under 'Exp-II.sh'
+Duration:  0h 02m 55s   (36 samples, every 5s)
+Machine:   251.7 GB RAM total
+
+Whole system RAM in use (like `free`):
+  average 51.55 GB | lowest 7.39 GB | highest 105.31 GB (at 2026-12-04 08:20:56)
+RAM used by master.sh and everything it started (sum of RSS):
+  average 39.05 GB | lowest 3.88 GB | highest 94.34 GB (at 2026-12-04 08:20:56)
+  biggest process at that moment: ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_9.txt ../data/LJ_query/queryN_9.txt
+
+Processes by peak RAM (top 20):
+    PEAK GB     AVG GB  STARTED   LAST      COMMAND
+       5.40       3.47  08:21:06  08:21:16  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_40.txt ../data/LJ_query/queryN_40.txt
+       5.36       3.94  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_9.txt ../data/LJ_query/queryN_9.txt
+       5.36       4.00  08:21:16  08:21:21  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_52.txt ../data/LJ_query/queryN_52.txt
+       5.36       3.92  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_13.txt ../data/LJ_query/queryN_13.txt
+       5.34       3.47  08:21:06  08:21:16  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_38.txt ../data/LJ_query/queryN_38.txt
+       5.34       4.16  08:21:26  08:21:31  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_61.txt ../data/LJ_query/queryN_61.txt
+       5.33       3.90  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_4.txt ../data/LJ_query/queryN_4.txt
+       5.29       3.87  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_16.txt ../data/LJ_query/queryN_16.txt
+       5.29       4.22  08:21:16  08:21:21  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_46.txt ../data/LJ_query/queryN_46.txt
+       5.27       3.86  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_1.txt ../data/LJ_query/queryN_1.txt
+       5.27       3.87  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_11.txt ../data/LJ_query/queryN_11.txt
+       5.23       3.95  08:21:26  08:21:31  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_62.txt ../data/LJ_query/queryN_62.txt
+       5.23       3.85  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_14.txt ../data/LJ_query/queryN_14.txt
+       5.23       3.91  08:21:41  08:21:46  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_89.txt ../data/LJ_query/queryN_89.txt
+       5.23       3.29  08:21:21  08:21:31  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_60.txt ../data/LJ_query/queryN_60.txt
+       5.20       3.82  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_6.txt ../data/LJ_query/queryN_6.txt
+       5.20       3.81  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_3.txt ../data/LJ_query/queryN_3.txt
+       5.18       3.82  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_12.txt ../data/LJ_query/queryN_12.txt
+       5.17       3.79  08:20:51  08:20:56  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_5.txt ../data/LJ_query/queryN_5.txt
+       5.12       3.81  08:21:46  08:21:51  ../ballsIns.out ../data/LJ_sample.myG ../data/LJ_query/private_94.txt ../data/LJ_query/queryN_94.txt
+
+Note: RSS can count shared memory more than once, so the sum
+can slightly exceed the real usage; the system figure is exact.

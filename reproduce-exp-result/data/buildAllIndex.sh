@@ -1,5 +1,5 @@
 # dataset name, only two small datasets here
-datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut Wise)
+datasets=(Patents Pokec LJ Orkut Wise)
 # datasets=(Deezer)
 # repeat times
 batNum=`cat ../repeat.txt`
@@ -33,7 +33,7 @@ do
 	# save
 	true > $dataset".log"
 	echo "Star indexing time: "$ourIndexT" ms" >> $dataset".log"
-	echo "XH indexing time: "$TrussT" ms" >> $dataset".log"
-	echo "Order indexing time: "$OrderIndexT" ms" >> $dataset".log"
+	#echo "XH indexing time: "$TrussT" ms" >> $dataset".log"
+	#echo "Order indexing time: "$OrderIndexT" ms" >> $dataset".log"
 
 done
