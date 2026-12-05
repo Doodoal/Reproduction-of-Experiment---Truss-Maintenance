@@ -2,12 +2,12 @@
 datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut Wise)
 # datasets=(Deezer)
 # repeat times
-batNum= 1 #`cat ../repeat.txt`
+batNum=1 #`cat ../repeat.txt`
 
 for dataset in ${datasets[@]}
 do
 	# insertion
-	# generate queries
+	# generates 1 query set for each dataset, unless you change batNum.
 	mkdir $dataset"_query"
 	./randomPs.sh $dataset".txt" $dataset"_sample.txt" $batNum $dataset"_query" >/dev/null
 	# ours

@@ -63,13 +63,16 @@ mv wise_simple.txt Wise.txt
 rm Wise.tar.gz
 cd ..
 
-# build index 15 h
+# build index 
 cd data
 ./buildAllIndex.sh
+
+# generate queries
+./genQueries.sh
 cd ..
 
 
-# Exp-II  8 h
+# Exp-II 
 cd Exp-II
 ./Exp-II.sh
 cd ..

@@ -1,2 +1,3 @@
-boot,start,end,hours,cost_usd
-1,2026-12-04 00:47:38,2026-12-04 17:19:48,16.536,34.73
+boot,start,end,hours,cost_cad,cost_basis,source
+1,2026-12-04 00:47:38,2026-12-04 17:19:48,16.536,9.84,billed,first_boot.csv
+2,2026-12-04 19:41:56,2026-12-05 03:16:57,7.584,4.51,estimated at CA$0.595/h,system journal

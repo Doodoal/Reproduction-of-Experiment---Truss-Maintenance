@@ -1,10 +1,10 @@
-,Phase I (ms),Phase II (ms)
-Deezer,.026,.026
-Amazon,.038,.049
-DBLP,.048,.05
-Skitter,1.13,.096
-Patents,.13,.076
-Pokec,.43,.21
-LJ,.51,.51
-Orkut,6.35,3.56
-Wise,.49,.027
+,insertion (ms)
+Deezer,.026
+Amazon,.038
+DBLP,.048
+Skitter,1.13
+Patents,.13
+Pokec,.43
+LJ,.51
+Orkut,6.35
+Wise,.49

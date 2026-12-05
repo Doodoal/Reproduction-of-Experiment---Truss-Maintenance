@@ -2,7 +2,16 @@
 **/data/*.gz
 #**/data/*.log
 
-#**/data/**/*.txt
+**/data/Amazon_query/*.txt
+**/data/DBLP_query/*.txt
+**/data/Deezer_query/*.txt
+**/data/LJ_query/*.txt
+**/data/Orkut_query/*.txt
+**/data/Patents_query/*.txt
+**/data/Pokec_query/*.txt
+**/data/Skitter_query/*.txt
+**/data/Wise_query/*.txt
+
 
 **/Exp-II/*.txt
 

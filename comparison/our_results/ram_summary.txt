@@ -1,0 +1,37 @@
+RAM monitor summary (FINAL)
+Updated:   2026-12-05 01:56:20
+Watching:  processes under 'Exp-II.sh'
+Duration:  0h 40m 43s   (2422 samples, every 1s)
+Machine:   251.7 GB RAM total
+
+Whole system RAM in use (like `free`):
+  average 96.94 GB | lowest 4.38 GB | highest 205.55 GB (at 2026-12-05 01:32:22)
+RAM used by master.sh and everything it started (sum of RSS):
+  average 86.86 GB | lowest 0.01 GB | highest 197.79 GB (at 2026-12-05 01:32:22)
+  biggest process at that moment: ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_1.txt ../data/Wise_query/queryN_1.txt
+
+Processes by peak RAM (top 20):
+    PEAK GB     AVG GB  STARTED   LAST      COMMAND
+      33.75      20.82  01:32:43  01:34:09  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_11.txt ../data/Wise_query/queryN_11.txt
+      33.74      20.72  01:39:57  01:41:26  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_37.txt ../data/Wise_query/queryN_37.txt
+      33.73      20.81  01:38:38  01:40:06  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_36.txt ../data/Wise_query/queryN_36.txt
+      33.73      20.69  01:45:53  01:47:20  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_62.txt ../data/Wise_query/queryN_62.txt
+      33.72      20.83  01:54:48  01:56:15  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_99.txt ../data/Wise_query/queryN_99.txt
+      33.71      20.78  01:38:31  01:39:56  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_32.txt ../data/Wise_query/queryN_32.txt
+      33.71      20.73  01:50:26  01:51:51  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_82.txt ../data/Wise_query/queryN_82.txt
+      33.70      20.80  01:50:26  01:51:53  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_83.txt ../data/Wise_query/queryN_83.txt
+      33.70      20.69  01:32:41  01:34:08  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_9.txt ../data/Wise_query/queryN_9.txt
+      33.69      20.95  01:51:57  01:53:24  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_90.txt ../data/Wise_query/queryN_90.txt
+      33.69      20.52  01:41:29  01:42:55  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_45.txt ../data/Wise_query/queryN_45.txt
+      33.69      20.92  01:37:09  01:38:35  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_30.txt ../data/Wise_query/queryN_30.txt
+      33.69      20.97  01:47:14  01:48:40  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_67.txt ../data/Wise_query/queryN_67.txt
+      33.68      20.83  01:46:02  01:47:26  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_66.txt ../data/Wise_query/queryN_66.txt
+      33.68      20.76  01:51:55  01:53:24  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_89.txt ../data/Wise_query/queryN_89.txt
+      33.67      20.72  01:38:35  01:40:02  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_34.txt ../data/Wise_query/queryN_34.txt
+      33.67      20.79  01:50:17  01:51:44  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_80.txt ../data/Wise_query/queryN_80.txt
+      33.67      20.70  01:31:15  01:32:40  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_6.txt ../data/Wise_query/queryN_6.txt
+      33.65      20.64  01:47:22  01:48:49  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_69.txt ../data/Wise_query/queryN_69.txt
+      33.65      20.53  01:44:31  01:45:58  ../ballsIns.out ../data/Wise_sample.myG ../data/Wise_query/private_60.txt ../data/Wise_query/queryN_60.txt
+
+Note: RSS can count shared memory more than once, so the sum
+can slightly exceed the real usage; the system figure is exact.

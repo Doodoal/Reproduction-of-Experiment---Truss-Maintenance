@@ -1,15 +1,15 @@
 # Cost and resource analysis
 
-Generated 2026-12-04 17:19 by `cost_analysis/build_cost_readme.py`.
+Generated 2026-12-05 03:16 by `cost_analysis/build_report.py`.
 
 ## At a glance
 
 |  |  |
 |---|---|
-| VM running time | 16h 32m 10s |
-| Estimated compute cost | **$34.73** (at $2.10/hour) |
+| VM running time | 24h 07m 11s (2 boots) |
+| Compute cost | **CA$14.35** (average CA$0.595/hour) |
 | Peak RAM used | 251.7 GB of 252 GB (100%) |
-| Disk used now | 38.65 GB of 47.39 GB |
+| Disk used now | 37.25 GB of 47.39 GB |
 | Data downloaded (logged) | 2.08 GB |
 
 ## Server
@@ -33,35 +33,37 @@ Generated 2026-12-04 17:19 by `cost_analysis/build_cost_readme.py`.
 
 ## Running time and cost
 
-Running time comes from system journal (every boot of the VM). Price: **$2.10 per hour**.
+Running time comes from `first_boot.csv` (saved before the restart) + system journal (every boot of the VM). Boots with a billed cost use it; the others are estimated at **CA$0.595 per hour**. All amounts are in Canadian dollars.
 
-| Boot | Started | Ended | Running time | Cost |
-|---|---|---|---:|---:|
-| 1 | 2026-12-04 00:47:38 | 2026-12-04 17:19:48 (still running) | 16h 32m 10s | $34.73 |
-| **Total** |  |  | **16h 32m 10s** | **$34.73** |
-
-- The VM is billed while it runs, so this total keeps growing until it is stopped: at this price, **$50.40 per day**.
-- Covers compute (CPU and RAM) only. Disk storage is billed separately, even while the VM is stopped, and free-trial credits are not subtracted.
-- For the exact amount, see **Billing > Reports** in the Google Cloud console (updated within about a day).
+| Boot | Started | Ended | Running time | Cost | Cost basis | Source |
+|---|---|---|---:|---:|---|---|
+| 1 | 2026-12-04 00:47:38 | 2026-12-04 17:19:48 | 16h 32m 10s | CA$9.84 | billed | first_boot.csv |
+| 2 | 2026-12-04 19:41:56 | 2026-12-05 03:16:57 (still running) | 7h 35m 01s | CA$4.51 | estimated | system journal |
+| **Total** |  |  | **24h 07m 11s** | **CA$14.35** |  |  |
 
 ## RAM
 
-Merged from 6 `ram_log.csv` file(s) written by `ram_monitor.py` (1092 samples, duplicates removed). Monitoring did not cover the whole running time, so these values describe the monitored periods.
+From 8 RAM log(s) written by `ram_monitor.py` (6027 samples; logs that only repeat another log's samples are counted once). Monitoring did not cover the whole running time, so these values describe the monitored periods. Pool size = how many insertion processes `avgMul.sh` runs at once (`poolSize.txt`).
 
 | GB | Average | Lowest | Highest |
 |---|---:|---:|---:|
-| Whole system | 38.88 | 3.39 | 251.69 |
-| Experiment processes (master.sh and children) | 33.83 | 0.01 | 248.14 |
+| Whole system | 85.79 | 3.39 | 251.69 |
+| Experiment processes (master.sh and children) | 76.63 | 0.01 | 248.14 |
 
 Highest RAM at 2026-12-04 08:31:22, while running: `../ballsIns.out ../data/Orkut_sample.myG ../data/Orkut_query/private_70.txt ../data/Orkut_query/queryN_70.txt`
 
 | Run | Monitoring started | Monitored for | Peak GB | Log file |
 |---|---|---|---:|---|
-| 1 | 2026-12-04 06:34:17 | 1h 06m 26s | 22.4 | reproduce-exp-result/initial_run_results/ram_log.csv |
-| 2 | 2026-12-04 07:51:17 | 0h 01m 45s | 38.7 | reproduce-exp-result/initial_run_results/ram_log.csv |
-| 3 | 2026-12-04 08:25:20 | 0h 14m 38s | 251.7 | reproduce-exp-result/failed_N_100_run/ram_log.csv, reproduce-exp-result/failed_N_10_run/ram_log.csv |
-| 4 | 2026-12-04 09:31:43 | 0h 03m 01s | 247.8 | reproduce-exp-result/N_10_run/ram_log.csv |
-| 5 | 2026-12-04 16:31:26 | 0h 07m 55s | 169.4 | comparison/our_results/ram_log.csv, reproduce-exp-result/N_5_run/ram_log.csv |
+| 1. Initial run: mostly Wise index build + Exp-II, N = 1, pool size = 20 (monitoring started near the end) | 2026-12-04 06:34:17 | 1h 18m 45s | 38.7 | `reproduce-exp-result/results/initial_run/ram_log.csv` |
+| 2. Exp-II, N = 100, pool size = 20 (failed: ran out of RAM) | 2026-12-04 08:25:20 | 0h 09m 10s | 251.7 | `reproduce-exp-result/results/failed_N_100_run/ram_log.csv` |
+| 3. Exp-II, N = 10, pool size = 20 (failed: ran out of RAM) | 2026-12-04 08:36:02 | 0h 03m 56s | 247.1 | `reproduce-exp-result/results/failed_N_10_run/ram_log.csv` |
+| 4. Exp-II, N = 10, pool size = 20 (invalid: only one query set existed) | 2026-12-04 09:31:43 | 0h 03m 01s | 247.8 | `reproduce-exp-result/results/N_10_run/ram_log.csv` |
+| 5. Exp-II, N = 5, pool size = 20 (invalid: only one query set existed) | 2026-12-04 16:31:26 | 0h 04m 05s | 169.4 | `reproduce-exp-result/results/N_5_run/ram_log.csv` |
+| 6. Exp-II, N = 1, pool size = 20 | 2026-12-04 16:37:01 | 0h 02m 20s | 37.9 | `reproduce-exp-result/results/N_1_run/ram_log.csv` |
+| 7. Exp-II, N = 100, pool size = 6 (first valid run) | 2026-12-05 00:31:26 | 0h 42m 14s | 206.4 | `reproduce-exp-result/results/N_100_run/ram_log.csv` |
+| 8. Exp-II, N = 100, pool size = 6 (final run) | 2026-12-05 01:15:36 | 0h 40m 43s | 205.5 | `comparison/our_results/ram_log.csv` |
+
+> **Warning:** the index build (mostly Wise) was only monitored near its end, so its log is incomplete. Its peak is the highest value seen in that window, and the real peak of the whole build may have been higher.
 
 ![RAM in every run](ram_all_runs.png)
 
@@ -69,11 +71,11 @@ Highest RAM at 2026-12-04 08:31:22, while running: `../ballsIns.out ../data/Orku
 
 |  | Size |
 |---|---|
-| Disk used now (whole VM) | 38.65 GB of 47.39 GB (82%) |
-| Repository folder | 34.15 GB |
+| Disk used now (whole VM) | 37.25 GB of 47.39 GB (79%) |
+| Repository folder | 32.61 GB |
 | Graph files (`data/*.txt`) | 14.76 GB |
-| Index files (`data/*.myG`, `.order`, `.truss`) | 19.22 GB |
-| Queries and other files in `data/` | 4.98 KB |
+| Index files (`data/*.myG`, `.order`, `.truss`) | 17.68 GB |
+| Queries and other files in `data/` | 378.27 KB |
 
 Measured when this file was generated; temporary files deleted during the run (compressed downloads, `temp.txt`) are not included.
 
