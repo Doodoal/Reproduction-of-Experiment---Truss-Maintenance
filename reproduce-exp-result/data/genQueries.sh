@@ -1,5 +1,4 @@
-# Regenerate queries for N = repeat.txt and rebuild ONLY the sample index.
-# Leaves <Dataset>.myG and <Dataset>.log (indexing time) untouched.
+# Regenerate queries for N = repeat.txt and rebuild ONLY the sample indexes required for Exp-II
 datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut Wise)
 batNum=$(cat ../repeat.txt)
 

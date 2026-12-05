@@ -14,7 +14,8 @@ Only the Star method is compared. Inputs (paths relative to comparison/):
   our_results/index_ram_log.csv   RAM while indexes were built (same format)
   our_results/Exp-II.jpg          our chart drawn by drawFig.py (appendix)
   our_results/genQueries_times.csv  genQueries.sh timing, from file timestamps (optional)
-  ../reproduce-exp-result/data/<Dataset>.log   our Star indexing time
+  ../reproduce-exp-result/data/<Dataset>.log   our Star indexing time (full-graph build,
+                                               deletion part of buildAllIndex.sh)
   ../reproduce-exp-result/data/<Dataset>.myG   our Star index of the full graph
   ../reproduce-exp-result/repeat.txt           N (star insertions per dataset)
 
@@ -533,6 +534,35 @@ def fig_genqueries(plt, ds, gq, path):
     return True
 
 
+def fig_sample_vs_full(plt, ds, gq, our_time, path):
+    """Our full index build (indexing log) vs the sample index rebuild (genQueries)."""
+    rows = [d for d in ds if d in gq]
+    full = [our_time[d] / 1000 if our_time.get(d) else None for d in rows]
+    samp = [gq[d]["sample_index_s"] for d in rows]
+    if not any(full) or not any(v is not None for v in samp):
+        return False
+    fig, ax = plt.subplots(figsize=(10, 4.6))
+    grouped_log_bars(ax, rows, [("Full index build (indexing log, one run)", full, OURS_C),
+                                ("Sample index rebuild (genQueries.sh, file timestamps)",
+                                 samp, OURS_LIGHT)],
+                     "seconds (log scale)", "")
+    ax.set_title("Our Star index builds: full graph vs sample graph", **TITLE)
+    ax.text(0, 1.015, "Number above each pair = sample / full", transform=ax.transAxes,
+            fontsize=9, color="#4b5563", va="bottom")
+    annotate_ratios(ax, [f or 0 for f in full], [v or 0 for v in samp])
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=OURS_C, label="Full index build (indexing log, one run)"),
+                       Patch(color=OURS_LIGHT,
+                             label="Sample index rebuild (genQueries.sh, file timestamps)")],
+              frameon=False, loc="upper left", fontsize=8)
+    fig.text(0.01, 0.005, "Hatched bar = under 1 s (file timestamps have 1-second "
+             "resolution).", fontsize=8, color="#6b7280")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(path, dpi=140)
+    plt.close(fig)
+    return True
+
+
 def fig_genqueries_timeline(plt, ds, gq, path):
     """Continuous timeline of the genQueries.sh run: one lane per dataset."""
     import numpy as np
@@ -664,7 +694,7 @@ def main():
                  "seconds (log scale)",
                  "Star indexing time (label = ours / paper)",
                  os.path.join(out, "index_time.png"),
-                 ("Paper (average)", "Ours (one run)"))
+                 ("Paper (Table 3)", "Ours"))
         figs["time"] = "index_time.png"
         fig_pair(plt, ds, [paper_size[d] for d in ds], [our_size[d] for d in ds],
                  "%s (log scale)" % args.size_unit, "Star index size (label = ours / paper)",
@@ -679,6 +709,8 @@ def main():
             figs["gq"] = "genqueries_time.png"
         if fig_genqueries_timeline(plt, ds, gq, os.path.join(out, "genqueries_timeline.png")):
             figs["gq_timeline"] = "genqueries_timeline.png"
+        if fig_sample_vs_full(plt, ds, gq, our_time, os.path.join(out, "sample_vs_full_index.png")):
+            figs["gq_vs_full"] = "sample_vs_full_index.png"
     except ImportError:
         print("matplotlib not found: activate the .venv to get the charts.")
     for old in ("exp2_runs.png", "exp2_all_runs.png", "exp2_side_by_side.png", "ours_ram_timeline.png",
@@ -717,7 +749,7 @@ def main():
     L.append("")
     srows = [summary_line("Exp-II total insertion time (N = %s vs 100)" % (n_ours or "?"),
                           r_tot),
-             summary_line("Star indexing time (1 run vs paper average)", r_it),
+             summary_line("Star indexing time (full graph, same code)", r_it),
              summary_line("Star index size", r_is)]
     if e2_secs:
         rt = ratio(e2_secs, args.paper_exp2_hours * 3600)
@@ -835,27 +867,30 @@ def main():
                         min(starts).strftime(TS_FMT), max(ends).strftime(TS_FMT)))
             L.append("")
         rows = []
-        tq = ts_ = 0.0
+        tq = ts_ = tf = 0.0
         for d in gds:
             q, si = gq[d]["queries_s"], gq[d]["sample_index_s"]
             tq += q or 0
             ts_ += si or 0
             full = our_time[d] / 1000 if our_time.get(d) else None
-            rows.append((d, fmt_secs(q), fmt_secs(si),
+            tf += full or 0
+            rows.append((d, fmt_secs(q), "< 1 s" if si == 0 else fmt_secs(si),
                          fmt_secs((q or 0) + (si or 0)) if q is not None or si is not None else "-",
-                         fmt_secs(full)))
+                         fmt_secs(full), fmt_ratio(ratio(si, full))))
         rows.append(("**All datasets**", "**%s**" % fmt_secs(tq), "**%s**" % fmt_secs(ts_),
-                     "**%s**" % fmt_secs(tq + ts_), ""))
+                     "**%s**" % fmt_secs(tq + ts_), "**%s**" % fmt_secs(tf),
+                     "**%s**" % fmt_ratio(ratio(ts_, tf))))
         L.append(md_table(["Dataset", "Queries + sample graph", "Sample index rebuild",
-                           "Total", "Full index build (for reference)"], rows))
+                           "Total", "Full index build (ours)", "Sample / full"], rows))
         L.append("")
-        L.append("- 0 s means under a second.")
         L.append("- *Queries + sample graph* = time from the previous dataset's last file to "
                  "`<Dataset>_sample.txt`; *sample index rebuild* = from `<Dataset>_sample.txt` "
                  "to `<Dataset>_sample.myG` (timestamps have 1-second resolution).")
-        L.append("- The sample index takes about as long as the full index, since the graph "
-                 "is the same minus a few stars. Rebuilding only it saves a full rebuild of "
-                 "every index for each new set of queries.")
+        L.append("- The full-graph indexes are only used for the indexing time and index "
+                 "size we compare with the paper; Exp-II needs only the sample index. "
+                 "Running `genQueries.sh` instead of the whole `buildAllIndex.sh` therefore "
+                 "skips the full-graph builds (%s in total) when only the queries change."
+                 % fmt_secs(sum((our_time.get(d) or 0) / 1000 for d in gds)))
         L.append("")
         if "gq_timeline" in figs:
             L.append("![genQueries timeline](%s)" % link(figs["gq_timeline"]))
@@ -863,13 +898,32 @@ def main():
         if "gq" in figs:
             L.append("![genQueries time](%s)" % link(figs["gq"]))
             L.append("")
+        if "gq_vs_full" in figs:
+            L.append("The sample index is built from almost the same graph as the full one, "
+                     "so both builds should take about as long. The full build time is the "
+                     "program's own timer (indexing log); the sample time also includes "
+                     "loading the graph and writing the index file, so it can come out a "
+                     "little longer.")
+            L.append("")
+            L.append("![sample vs full index](%s)" % link(figs["gq_vs_full"]))
+            L.append("")
 
     # ---------------- indexing time
     L.append("## Star indexing time")
     L.append("")
-    L.append("Paper: Table 3, \"Indexing Time\", Star column, reported as an average. "
-             "Ours: **a single run** per dataset, so small differences are within normal "
-             "run-to-run variation.")
+    L.append("Paper: Table 3, \"Indexing Time\", Star column. Ours: the time to build the "
+             "Star index of the **full graph**, measured by the same program (`G2Ours.sh`, in "
+             "the deletion part of `data/buildAllIndex.sh`), one build per dataset.")
+    L.append("")
+    L.append("The two are directly comparable: `N` (`repeat.txt`) only sets how many query "
+             "sets are drawn, and each index is built once whatever `N` is, so the number of "
+             "repeats plays no part in this time. What can still differ:")
+    L.append("")
+    L.append("- **Hardware and compiler:** Xeon Platinum 8581C and gcc 13.3 (ours) against "
+             "Xeon E5-2630 v4 and gcc 8.5 (paper).")
+    L.append("- **Run-to-run variation:** each of our values comes from a single build.")
+    L.append("- **Dataset versions:** where our index is larger than the paper's (see Star "
+             "index size), our copy of the graph has more edges, so it takes longer to index.")
     L.append("")
     if args.our_index_unit == "s":
         msg = ("> **Unit correction.** `data/buildAllIndex.sh` divides the program's "
@@ -892,7 +946,7 @@ def main():
         to += (our_time[d] or 0) / 1000
     rows.append(("**All datasets**", "**%s**" % fmt_secs(tp), "**%s**" % fmt_secs(to),
                  "**%s**" % fmt_ratio(ratio(to, tp))))
-    L.append(md_table(["Dataset", "Paper (average)", "Ours (one run)", "Ratio"], rows))
+    L.append(md_table(["Dataset", "Paper", "Ours", "Ratio"], rows))
     L.append("")
     if "time" in figs:
         L.append("![indexing time](%s)" % link(figs["time"]))

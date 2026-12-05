@@ -72,7 +72,7 @@ More detail on the VM, its RAM and disk use, and its cost: [`cost_analysis/READM
 | [`comparison/`](comparison) | Paper vs our final results, and the comparison report |
 | [`cost_analysis/`](cost_analysis) | VM specs, resources used and cost |
 
-`.gitignore` excludes datasets, indexes (`*.myG`), logs, compiled binaries and `*.txt` files, so some files named in the reports are not in the repository. `master.sh` recreates them.
+`.gitignore` excludes datasets, indexes (`*.myG`), query files (`data/*_query/*.txt`), logs and compiled binaries, so some files named in the reports are not in the repository. `master.sh` recreates them.
 
 ## Reproduce
 
@@ -81,13 +81,8 @@ More detail on the VM, its RAM and disk use, and its cost: [`cost_analysis/READM
 The authors' code sets the number of repeats `N` (in `repeat.txt`) to `1` by default. In the paper, however, `N` is `100`: each reported time is the average over 100 stars. We therefore changed two settings:
 
 - `repeat.txt` = `100`, as in the paper.
-- `poolSize.txt` = `6`, because the default (`20`) made our machine run out of memory with `N` = `100`. Each of the parallel insertion processes loads its own copy of the index (about 32 GB for Wise).
+- `poolSize.txt` = `6`, because the default (`20`) made our machine run out of memory with `N` = `100`. 
 
-> **Indexing is done once, not `N` times.** We changed `buildAllIndex.sh` so that it ignores `repeat.txt` and builds each Star index only once. Our goal was Experiment II; the index is only a means to that end, and averaging the indexing time over `N` builds would have been time-consuming without being essential.
->
-> Instead, `master.sh` calls `genQueries.sh`, our script that generates the `N` query sets from `repeat.txt` and rebuilds only the small sample index they need, without rebuilding the full indexes `N` times.
->
-> To go back to repeated indexing, uncomment the `repeat.txt` line in `buildAllIndex.sh` (line 5) and comment out the `genQueries.sh` call in `master.sh` (line 71).
 
 ```bash
 # 1. System packages: C++ compiler, download tools, tmux, bc
@@ -114,6 +109,18 @@ python3 ram_monitor.py
 ```
 
 Reattach with `tmux attach -t job`. Results end up in `reproduce-exp-result/Exp-II/Exp-II.csv` and `reproduce-exp-result/Exp-II/Exp-II.jpg`.
+
+### Optional: changing `N` after a full run
+
+You don't need to run `master.sh` again. Set the new value in `repeat.txt`, then run `data/genQueries.sh`: it redraws the queries and rebuilds only the sample index Exp-II needs, leaving the full-graph indexes as they are. Then run Exp-II again.
+
+```bash
+cd ~/Reproduction-of-Experiment---Truss-Maintenance/reproduce-exp-result/data
+bash genQueries.sh 2>&1 | tee ../genQueries.log
+cd ../Exp-II && bash Exp-II.sh 2>&1 | tee ../exp2.log
+```
+
+For N = 100, `genQueries.sh` took about 2 hours on our VM, mostly rebuilding Wise's sample index.
 
 ## Reference
 

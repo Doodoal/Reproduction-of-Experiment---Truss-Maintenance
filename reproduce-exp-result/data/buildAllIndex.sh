@@ -2,12 +2,12 @@
 datasets=(Deezer Amazon DBLP Skitter Patents Pokec LJ Orkut Wise)
 # datasets=(Deezer)
 # repeat times
-batNum=1 #`cat ../repeat.txt`
+batNum=`cat ../repeat.txt`
 
 for dataset in ${datasets[@]}
 do
 	# insertion
-	# generates 1 query set for each dataset, unless you change batNum.
+	# generates N=$batNum query sets for each datasets
 	mkdir $dataset"_query"
 	./randomPs.sh $dataset".txt" $dataset"_sample.txt" $batNum $dataset"_query" >/dev/null
 	# ours
@@ -18,7 +18,8 @@ do
 	## Order
 	#./G2Order.sh $dataset"_sample.txt" $dataset"_sample.order" >/dev/null
 
-	# deletion
+	# deletion: (OPTIONAL!) Builds the full-graph index to enable comparison with the paper's indexing times.
+	# Note: the value written as "ms" below is really seconds (divided by 1000).
 	# ours
 	ourIndexT=`./G2Ours.sh $dataset".txt" $dataset".myG" | grep Index | awk '{print $3}' | sed -r "s/\x1B\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]//g"`
 	ourIndexT=`echo "scale=3; $ourIndexT/1000" | bc`

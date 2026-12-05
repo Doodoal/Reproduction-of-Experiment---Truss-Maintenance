@@ -66,9 +66,6 @@ cd ..
 # build index 
 cd data
 ./buildAllIndex.sh
-
-# generate queries
-./genQueries.sh
 cd ..
 
 
