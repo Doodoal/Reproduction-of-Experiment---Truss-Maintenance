@@ -1,6 +1,6 @@
 # Star: paper vs our reproduction
 
-Generated 2026-12-05 02:42 by `build_report.py`. Only the **Star** method is compared. Figures and the merged numbers (`comparison.csv`) are in `assets/`.
+Generated 2026-12-05 06:35 by `build_report.py`. Only the **Star** method is compared. Figures and the merged numbers (`comparison.csv`) are in `assets/`.
 
 Ratios are **ours / paper**: 1x means identical, below 1x means ours is lower (faster or smaller), above 1x means higher.
 
@@ -69,6 +69,33 @@ Index-build monitoring started while `master.sh` was already running, so it cove
 Exp-II needs far more memory than indexing because `avgMul.sh` runs several insertion processes at once (`poolSize.txt`), each loading its own copy of the index.
 
 ![RAM peaks](assets/ram_peaks.png)
+
+## Query generation (genQueries.sh)
+
+Before Exp-II, `data/genQueries.sh` drew 100 random stars per dataset and rebuilt only the **sample** index (the graph without those stars); the full indexes were not rebuilt. Its console output was lost, so these times come from the timestamps of the files it wrote (`our_results/genQueries_times.csv`, VM clock in UTC).
+
+It ran for **2h 00m 54s**, from 2026-12-04 22:16:08 to 2026-12-05 00:17:02.
+
+| Dataset | Queries + sample graph | Sample index rebuild | Total | Full index build (for reference) |
+|---|---:|---:|---:|---:|
+| Deezer | 9.00 s | 0.00 s | 9.00 s | 0.07 s |
+| Amazon | 5.00 s | 1.00 s | 6.00 s | 0.87 s |
+| DBLP | 10 s | 3.00 s | 13 s | 2.42 s |
+| Skitter | 48 s | 49 s | 97 s | 44 s |
+| Patents | 82 s | 31 s | 113 s | 25 s |
+| Pokec | 105 s | 67 s | 2.9 min | 59 s |
+| LJ | 3.4 min | 2.4 min | 5.8 min | 2.1 min |
+| Orkut | 9.1 min | 13.0 min | 22.2 min | 11.5 min |
+| Wise | 26.0 min | 60.1 min | 86.2 min | 57.7 min |
+| **All datasets** | **42.8 min** | **78.1 min** | **2.02 h** |  |
+
+- 0 s means under a second.
+- *Queries + sample graph* = time from the previous dataset's last file to `<Dataset>_sample.txt`; *sample index rebuild* = from `<Dataset>_sample.txt` to `<Dataset>_sample.myG` (timestamps have 1-second resolution).
+- The sample index takes about as long as the full index, since the graph is the same minus a few stars. Rebuilding only it saves a full rebuild of every index for each new set of queries.
+
+![genQueries timeline](assets/genqueries_timeline.png)
+
+![genQueries time](assets/genqueries_time.png)
 
 ## Star indexing time
 

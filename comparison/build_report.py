@@ -13,6 +13,7 @@ Only the Star method is compared. Inputs (paths relative to comparison/):
   our_results/ram_log.csv         RAM while Exp-II.sh ran (from ram_monitor.py)
   our_results/index_ram_log.csv   RAM while indexes were built (same format)
   our_results/Exp-II.jpg          our chart drawn by drawFig.py (appendix)
+  our_results/genQueries_times.csv  genQueries.sh timing, from file timestamps (optional)
   ../reproduce-exp-result/data/<Dataset>.log   our Star indexing time
   ../reproduce-exp-result/data/<Dataset>.myG   our Star index of the full graph
   ../reproduce-exp-result/repeat.txt           N (star insertions per dataset)
@@ -118,6 +119,34 @@ def read_ram_log(path):
     return rows
 
 
+def read_genqueries(path):
+    """{dataset: {queries_s, sample_index_s, start, end, sets}} from genQueries_times.csv."""
+    out = {}
+    if not os.path.isfile(path):
+        return out
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            d = (r.get("dataset") or "").strip()
+            if not d:
+                continue
+
+            def num(key):
+                try:
+                    return float(r[key])
+                except (KeyError, TypeError, ValueError):
+                    return None
+
+            def ts(key):
+                try:
+                    return datetime.strptime(r[key].strip(), TS_FMT)
+                except (KeyError, AttributeError, ValueError):
+                    return None
+            out[d] = {"queries_s": num("queries_s"), "sample_index_s": num("sample_index_s"),
+                      "sets": num("query_sets"), "start": ts("query_step_started"),
+                      "mid": ts("sample_txt_written"), "end": ts("sample_index_written")}
+    return out
+
+
 def dataset_of(cmd):
     for name in DATASETS:
         if re.search(r"(^|[\s/])%s([._\s/]|$)" % re.escape(name), cmd or ""):
@@ -184,6 +213,13 @@ def fmt_dur(s):
     h, rem = divmod(s, 3600)
     m, sec = divmod(rem, 60)
     return "%dh %02dm" % (h, m) if h else "%dm %02ds" % (m, sec)
+
+
+def fmt_hms(s):
+    s = int(round(s))
+    h, rem = divmod(s, 3600)
+    m, sec = divmod(rem, 60)
+    return "%dh %02dm %02ds" % (h, m, sec) if h else "%dm %02ds" % (m, sec)
 
 
 def md_table(headers, rows):
@@ -466,6 +502,79 @@ def fig_exp2_ram(plt, rows, total_ram, path):
     return True
 
 
+def fig_genqueries(plt, ds, gq, path):
+    """Horizontal stacked bars: query generation + sample index rebuild per dataset."""
+    import numpy as np
+    rows = [d for d in ds if d in gq]
+    if not rows:
+        return False
+    q = [(gq[d]["queries_s"] or 0) / 60.0 for d in rows]
+    s = [(gq[d]["sample_index_s"] or 0) / 60.0 for d in rows]
+    fig, ax = plt.subplots(figsize=(10, 0.42 * len(rows) + 2.2))
+    y = np.arange(len(rows))[::-1]
+    ax.barh(y, q, color=OURS_C, label="Queries + sample graph")
+    ax.barh(y, s, left=q, color=OURS_LIGHT, label="Sample index rebuild")
+    for yi, a, b in zip(y, q, s):
+        ax.text(a + b, yi, "  " + fmt_dur((a + b) * 60), va="center", fontsize=8)
+    ax.set_yticks(y)
+    ax.set_yticklabels(rows)
+    ax.set_xlabel("minutes")
+    ax.set_xlim(0, max(a + b for a, b in zip(q, s)) * 1.15 or 1)
+    ax.set_title("genQueries.sh: time per dataset", **TITLE)
+    ax.text(0, 1.015, "From file timestamps (the run's console output was not kept)",
+            transform=ax.transAxes, fontsize=9, color="#4b5563", va="bottom")
+    ax.grid(axis="x", alpha=0.3)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.22),
+              ncol=2)
+    fig.tight_layout()
+    fig.savefig(path, dpi=140)
+    plt.close(fig)
+    return True
+
+
+def fig_genqueries_timeline(plt, ds, gq, path):
+    """Continuous timeline of the genQueries.sh run: one lane per dataset."""
+    import numpy as np
+    rows = [d for d in ds if d in gq and gq[d]["start"] and gq[d]["mid"] and gq[d]["end"]]
+    if not rows:
+        return False
+    t0 = min(gq[d]["start"] for d in rows)
+    t1 = max(gq[d]["end"] for d in rows)
+    total = (t1 - t0).total_seconds()
+
+    def m(t):
+        return (t - t0).total_seconds() / 60.0
+    fig, ax = plt.subplots(figsize=(16, 0.42 * len(rows) + 2.4))
+    y = np.arange(len(rows))[::-1]
+    for yi, d in zip(y, rows):
+        g = gq[d]
+        a, b, c = m(g["start"]), m(g["mid"]), m(g["end"])
+        ax.barh(yi, b - a, left=a, color=OURS_C, height=0.6)
+        ax.barh(yi, c - b, left=b, color=OURS_LIGHT, height=0.6)
+        ax.text(c, yi, "  " + g["end"].strftime("%H:%M:%S"), va="center", fontsize=8,
+                color="#4b5563")
+    ax.set_yticks(y)
+    ax.set_yticklabels(rows)
+    ax.set_xlim(0, m(t1) * 1.08 or 1)
+    ax.set_xlabel("minutes since genQueries.sh started (%s UTC)" % t0.strftime(TS_FMT))
+    ax.set_title("genQueries.sh timeline: total run time %s" % fmt_hms(total), **TITLE)
+    ax.text(0, 1.015, "Datasets run one after another; label = when each sample index was "
+            "written. From file timestamps.", transform=ax.transAxes, fontsize=9,
+            color="#4b5563", va="bottom")
+    ax.grid(axis="x", alpha=0.3)
+    ax.set_axisbelow(True)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=OURS_C, label="Queries + sample graph"),
+                       Patch(color=OURS_LIGHT, label="Sample index rebuild")],
+              frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.2),
+              ncol=2)
+    fig.tight_layout()
+    fig.savefig(path, dpi=140)
+    plt.close(fig)
+    return True
+
+
 # =================================================================== main
 def main():
     ap = argparse.ArgumentParser(description="Compare Star results: paper vs ours.")
@@ -507,6 +616,7 @@ def main():
     idx_rows_build = [r for r in idx_rows if re.search(r"index\.out|randomPMulNode|G2Ours",
                                                        r["cmd"])]
     e2_rows = read_ram_log(os.path.join(ours_dir, "ram_log.csv"))
+    gq = read_genqueries(os.path.join(ours_dir, "genQueries_times.csv"))
 
     paper_time, our_time, paper_size, our_size, seen_build = {}, {}, {}, {}, {}
     for d in ds:
@@ -565,6 +675,10 @@ def main():
             figs["ram_peaks"] = "ram_peaks.png"
         if fig_exp2_ram(plt, e2_rows, total_ram, os.path.join(out, "exp2_ram.png")):
             figs["exp2_ram"] = "exp2_ram.png"
+        if fig_genqueries(plt, ds, gq, os.path.join(out, "genqueries_time.png")):
+            figs["gq"] = "genqueries_time.png"
+        if fig_genqueries_timeline(plt, ds, gq, os.path.join(out, "genqueries_timeline.png")):
+            figs["gq_timeline"] = "genqueries_timeline.png"
     except ImportError:
         print("matplotlib not found: activate the .venv to get the charts.")
     for old in ("exp2_runs.png", "exp2_all_runs.png", "exp2_side_by_side.png", "ours_ram_timeline.png",
@@ -701,6 +815,55 @@ def main():
             L.append("![RAM peaks](%s)" % link(figs["ram_peaks"]))
             L.append("")
 
+    # ---------------- query generation
+    if gq:
+        gds = [d for d in ds if d in gq]
+        starts = [gq[d]["start"] for d in gds if gq[d]["start"]]
+        ends = [gq[d]["end"] for d in gds if gq[d]["end"]]
+        L.append("## Query generation (genQueries.sh)")
+        L.append("")
+        L.append("Before Exp-II, `data/genQueries.sh` drew %s random stars per dataset and "
+                 "rebuilt only the **sample** index (the graph without those stars); the "
+                 "full indexes were not rebuilt. Its console output was lost, so these times "
+                 "come from the timestamps of the files it wrote "
+                 "(`our_results/genQueries_times.csv`, VM clock in UTC)."
+                 % ("%d" % max((gq[d]["sets"] or 0) for d in gds) if gds else "?"))
+        L.append("")
+        if starts and ends:
+            L.append("It ran for **%s**, from %s to %s."
+                     % (fmt_hms((max(ends) - min(starts)).total_seconds()),
+                        min(starts).strftime(TS_FMT), max(ends).strftime(TS_FMT)))
+            L.append("")
+        rows = []
+        tq = ts_ = 0.0
+        for d in gds:
+            q, si = gq[d]["queries_s"], gq[d]["sample_index_s"]
+            tq += q or 0
+            ts_ += si or 0
+            full = our_time[d] / 1000 if our_time.get(d) else None
+            rows.append((d, fmt_secs(q), fmt_secs(si),
+                         fmt_secs((q or 0) + (si or 0)) if q is not None or si is not None else "-",
+                         fmt_secs(full)))
+        rows.append(("**All datasets**", "**%s**" % fmt_secs(tq), "**%s**" % fmt_secs(ts_),
+                     "**%s**" % fmt_secs(tq + ts_), ""))
+        L.append(md_table(["Dataset", "Queries + sample graph", "Sample index rebuild",
+                           "Total", "Full index build (for reference)"], rows))
+        L.append("")
+        L.append("- 0 s means under a second.")
+        L.append("- *Queries + sample graph* = time from the previous dataset's last file to "
+                 "`<Dataset>_sample.txt`; *sample index rebuild* = from `<Dataset>_sample.txt` "
+                 "to `<Dataset>_sample.myG` (timestamps have 1-second resolution).")
+        L.append("- The sample index takes about as long as the full index, since the graph "
+                 "is the same minus a few stars. Rebuilding only it saves a full rebuild of "
+                 "every index for each new set of queries.")
+        L.append("")
+        if "gq_timeline" in figs:
+            L.append("![genQueries timeline](%s)" % link(figs["gq_timeline"]))
+            L.append("")
+        if "gq" in figs:
+            L.append("![genQueries time](%s)" % link(figs["gq"]))
+            L.append("")
+
     # ---------------- indexing time
     L.append("## Star indexing time")
     L.append("")
@@ -775,13 +938,15 @@ def main():
                     "insertion_ours_ms", "insertion_ratio",
                     "index_time_paper_ms", "index_time_ours_ms", "index_time_ratio",
                     "index_size_paper_" + args.size_unit, "index_size_ours_" + args.size_unit,
-                    "index_size_ratio", "exp2_seconds", "exp2_peak_ram_gb"])
+                    "index_size_ratio", "exp2_seconds", "exp2_peak_ram_gb",
+                    "genqueries_queries_s", "genqueries_sample_index_s"])
         for d in ds:
             o = ours_e2.get(d, [None, None]) + [None, None]
             w.writerow([d, paper_tot.get(d), o[0], o[1], ours_tot.get(d), r_tot[d],
                         paper_time[d], our_time[d], r_it[d],
                         paper_size[d], our_size[d], r_is[d],
-                        e2_by_ds.get(d), e2_peak_ds.get(d)])
+                        e2_by_ds.get(d), e2_peak_ds.get(d),
+                        gq.get(d, {}).get("queries_s"), gq.get(d, {}).get("sample_index_s")])
 
     print(report)
     print("Saved %s, plus comparison.csv and %d figures in %s/"
